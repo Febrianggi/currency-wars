@@ -31,11 +31,9 @@ class _Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.tables, self.text = [], []
         self._row = self._cell = None
-        self._depth = 0
 
     def handle_starttag(self, tag, attrs):
         if tag == "table":
-            self._depth += 1
             self.tables.append([])
         elif tag == "tr" and self.tables:
             self._row = []
@@ -50,8 +48,6 @@ class _Page(HTMLParser):
             if self._row:
                 self.tables[-1].append(self._row)
             self._row = None
-        elif tag == "table":
-            self._depth = max(0, self._depth - 1)
 
     def handle_data(self, data):
         self.text.append(data)

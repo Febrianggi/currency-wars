@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--init", metavar="XLSX", help="build the store from a workbook with a 'Global Data' sheet")
     ap.add_argument("--no-history", action="store_true", help="only refresh the live row")
     a = ap.parse_args()
-    store = init_from_workbook(a.init) if a.init else json.loads(STORE.read_text())
+    store = init_from_workbook(a.init) if a.init else json.loads(STORE.read_text(encoding="utf-8"))
     before = json.dumps(store, sort_keys=True)
 
     if not a.no_history:
@@ -91,7 +91,7 @@ def main():
 
     if a.init or json.dumps(store, sort_keys=True) != before:
         STORE.parent.mkdir(exist_ok=True)
-        STORE.write_text(xe.dumps(store) + "\n")
+        STORE.write_text(xe.dumps(store) + "\n", encoding="utf-8")
         print("data/rates.json updated")
     else:
         print("nothing new from XE")
