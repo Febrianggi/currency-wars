@@ -90,6 +90,7 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 | [`currency_control_chart.ipynb`](currency_control_chart.ipynb) | Notebook analisis Colab |
 | [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Notebook pengambilan data XE |
 | [`data.xlsx`](data.xlsx) | Workbook Excel bawaan |
+| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 
 ## Catatan teknis
 

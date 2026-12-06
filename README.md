@@ -90,6 +90,7 @@ Place dates in column A and currency codes in row 1 of a sheet named **Global Da
 | [`currency_control_chart.ipynb`](currency_control_chart.ipynb) | Colab analysis notebook |
 | [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Colab XE data fetcher |
 | [`data.xlsx`](data.xlsx) | Bundled fallback Excel workbook |
+| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
 
 ## Technical notes
 
