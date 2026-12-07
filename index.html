@@ -19,7 +19,22 @@ p{margin:0 0 12px}b{font-weight:700}
 .links{display:flex;gap:4px;flex:1;overflow-x:auto;min-width:0;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
 .links a{padding:21px 12px 19px;color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}.links a:hover{color:var(--ink)}.links a.on{color:var(--ink);border-bottom-color:var(--acc)}
 .top-end{display:flex;gap:12px;align-items:center;margin-left:auto}
-.ico{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;height:38px;padding:0 14px;font:700 13px Atkinson,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}.ico:hover{border-color:var(--acc)}
+.control-pill{display:inline-flex;align-items:center;padding:4px;border-radius:999px;background:rgba(235,236,233,.94);border:1px solid rgba(14,26,43,.14);box-shadow:0 2px 10px rgba(14,26,43,.08);transition:background-color 280ms ease,border-color 280ms ease}
+html.dark .control-pill{background:rgba(18,25,34,.92);border-color:rgba(255,255,255,.18);box-shadow:none}
+.theme-btn{position:relative;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid rgba(14,26,43,.16);background:rgba(14,26,43,.055);color:#0e1a2b;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 240ms ease,border-color 240ms ease,color 240ms ease,transform 220ms cubic-bezier(.34,1.56,.64,1)}
+.theme-btn:hover{background:rgba(14,26,43,.11);transform:scale(1.06)}
+.theme-btn:active{transform:scale(.94)}
+html.dark .theme-btn{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#e8edf3}
+html.dark .theme-btn:hover{background:rgba(255,255,255,.15)}
+.theme-btn::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.theme-btn.is-animating::after{animation:theme-ripple 460ms ease-out}
+@keyframes theme-ripple{0%{transform:scale(.75);opacity:.5}100%{transform:scale(1.38);opacity:0}}
+.theme-icons{position:relative;width:20px;height:20px;display:block}
+.theme-icons svg{position:absolute;inset:0;width:20px;height:20px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),opacity 240ms ease}
+.theme-icons .icon-moon{opacity:1;transform:rotate(0deg) scale(1)}
+.theme-icons .icon-sun{opacity:0;transform:rotate(-90deg) scale(.42)}
+html.dark .theme-icons .icon-moon{opacity:0;transform:rotate(90deg) scale(.42)}
+html.dark .theme-icons .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
 .live{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:700 13px Atkinson,sans-serif;color:var(--ink);white-space:nowrap}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--cl);flex:none}.live.on i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}.live.old i{background:var(--idr)}
 .live span{overflow:hidden;text-overflow:ellipsis;max-width:34ch}
@@ -83,7 +98,7 @@ pre.pylog{margin:0 0 4px;background:var(--soft);border:1px solid var(--line);bor
 footer{text-align:center;color:var(--mut);font-size:13.5px;padding:8px 20px 48px}
 @media(max-width:1000px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp .k:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:900px){.links{display:none}.top-in{gap:12px}.brand{flex:1}}
-@media(max-width:640px){main{padding-top:20px}section{margin-top:72px}.cv{height:320px}.k{padding:16px 18px}.k b{font-size:24px}dl{grid-template-columns:1fr;gap:6px}dd{margin-bottom:14px}.top-in{gap:10px}.top-end{gap:8px}.brand{min-width:0;font-size:16px;gap:10px}.live{padding:0 10px;gap:7px}.live span{max-width:11ch}.ico #themeTxt{display:none}.ico{padding:0 12px}.hero{border-radius:20px}}
+@media(max-width:640px){main{padding-top:20px}section{margin-top:72px}.cv{height:320px}.k{padding:16px 18px}.k b{font-size:24px}dl{grid-template-columns:1fr;gap:6px}dd{margin-bottom:14px}.top-in{gap:10px}.top-end{gap:8px}.brand{min-width:0;font-size:16px;gap:10px}.live{padding:0 10px;gap:7px}.live span{max-width:11ch}.hero{border-radius:20px}}
 .tb-ctl{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;min-width:0}
 .tb-status{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0;padding-left:28px;border-left:1px solid var(--line);align-self:stretch;justify-content:center}.tb-status:empty{display:none}
 @media(max-width:1000px){.toolbar{grid-template-columns:1fr}.tb-status{flex-direction:row;flex-wrap:wrap;padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}}
@@ -96,7 +111,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:8px 20px 48px
 .st.na{color:var(--mut);background:var(--soft);border-color:var(--line)}
 .st.flash{animation:stf .6s ease-out}@keyframes stf{from{transform:scale(1.06)}to{transform:none}}
 @media(max-width:640px){.toolbar{padding:12px 14px;gap:10px 12px;border-radius:14px}.toolbar .fl{font-size:12px}#selC{width:100%}.tb-ctl>.fld:first-of-type{flex:1 1 100%}.tb-ctl{gap:10px 12px}.seg#perSeg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.seg#perSeg button{flex:none}.toolbar>*{min-width:0;max-width:100%}.toolbar .fld{min-width:0}.tb-status{padding-top:10px;gap:6px}.st .pl{display:none}.st{height:28px;font-size:12.5px;padding:0 10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st.flash{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st.flash{animation:none}.control-pill,.theme-btn,.theme-icons svg{transition:none!important;animation:none!important}}
 /* layout: control panel as a right-hand column on wide screens, a normal block above the content on smaller ones */
 .fab{display:none}
 @media(min-width:1180px){
@@ -145,7 +160,14 @@ body.tb-away .fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-in
     </nav>
     <div class="top-end">
       <span class="live" id="liveChip" role="status"><i></i><span id="liveTxt">Checking live data</span></span>
-      <button class="ico" id="themeBtn" type="button" aria-pressed="false"><span id="themeIco">☾</span><span id="themeTxt">Dark mode</span></button>
+      <div class="control-pill">
+        <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode">
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -461,7 +483,7 @@ const mon=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-US',{month:'sho
 const mean=a=>a.reduce((s,e)=>s+e,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,e)=>s+(e-m)*(e-m),0)/(a.length-1))};
 const root=document.documentElement,css=n=>getComputedStyle(root).getPropertyValue(n).trim();
 const stTag=s=>s==='Above UCL'?'hi':s==='Below LCL'?'lo':'in';
-function setTheme(d){root.classList.toggle('dark',d);$('#themeTxt').textContent=d?'Light mode':'Dark mode';$('#themeIco').textContent=d?'☀':'☾';$('#themeBtn').setAttribute('aria-pressed',String(d));Chart.defaults.color=css('--mut');Chart.defaults.borderColor=css('--line');Chart.defaults.font.family='Bricolage,Atkinson,system-ui,sans-serif';Chart.defaults.font.size=13;if(M)renderAll()}
+function setTheme(d){root.classList.toggle('dark',d);const b=$('#themeBtn');b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Light mode':'Dark mode');Chart.defaults.color=css('--mut');Chart.defaults.borderColor=css('--line');Chart.defaults.font.family='Bricolage,Atkinson,system-ui,sans-serif';Chart.defaults.font.size=13;if(M)renderAll()}
 /* ---------- workbook parsing ---------- */
 function toISO(v){
   if(v==null||v==='')return null;
@@ -789,7 +811,7 @@ async function runPython(){
   finally{b.disabled=false}}
 
 /* ---------- wire up ---------- */
-$('#themeBtn').onclick=()=>setTheme(!root.classList.contains('dark'));
+$('#themeBtn').onclick=()=>{const b=$('#themeBtn');setTheme(!root.classList.contains('dark'));b.classList.remove('is-animating');void b.offsetWidth;b.classList.add('is-animating')};
 $('#selC').onchange=e=>{st.country=e.target.value;renderAll()};
 $('#selV').onchange=e=>{st.vs=e.target.value;renderAll()};
 $('#chkCur').onchange=e=>{st.onlyCur=e.target.checked;renderAll()};
