@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Standardize circular theme toggle in control pill and expand changelogs](#2026-12-07-standardize-circular-theme-toggle-in-control-pill-and-expand-changelogs)
+- [2026-12-08 — Readable chart dates on phones and coin cursor](#2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
+- [`948350f` · 2026-12-07 — Standardize circular theme toggle in control pill and expand changelogs](#948350f-2026-12-07-standardize-circular-theme-toggle-in-control-pill-and-expand-changelogs)
 - [`1e93d16` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#1e93d16-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`347b2e1` · 2026-12-06 — Update XE exchange rates](#347b2e1-2026-12-06-update-xe-exchange-rates)
 - [`5b4086b` · 2026-12-05 — Update XE exchange rates](#5b4086b-2026-12-05-update-xe-exchange-rates)
@@ -56,7 +57,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-07: Standardize circular theme toggle in control pill and expand changelogs
+## 2026-12-08: Readable chart dates on phones and coin cursor
+
+Stopped the control-chart date labels from running into each other on narrow screens and added a coin cursor.
+
+### What changed
+
+- **X-axis labels (`index.html`):** at 390px the labels printed as `Apr 2021Oct 2022Apr 2024`; Chart.js now keeps 18px between labels and shows at most four under 560px.
+- **Custom cursor (`index.html`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it. The coin is amber like in-control points and turns red over clickable items like out-of-control points.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `index.html` — Axis label spacing on narrow screens, coin cursor
+
+---
+
+## `948350f` (2026-12-07): Standardize circular theme toggle in control pill and expand changelogs
 
 Replaced the text-and-symbol theme toggle button with the minimalist circular animated moon/sun toggle inside a frosted `.control-pill`, and overhauled both changelogs with clickable Tables of Contents and detailed commit notes.
 

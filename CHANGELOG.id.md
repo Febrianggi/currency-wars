@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan](#2026-12-07-menyeragamkan-tombol-tema-bundar-di-kapsul-kontrol-dan-memperluas-catatan-perubahan)
+- [2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
+- [`948350f` · 2026-12-07 — Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan](#948350f-2026-12-07-menyeragamkan-tombol-tema-bundar-di-kapsul-kontrol-dan-memperluas-catatan-perubahan)
 - [`1e93d16` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkan dari README](#1e93d16-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkan-dari-readme)
 - [`347b2e1` · 2026-12-06 — Memperbarui kurs valuta XE](#347b2e1-2026-12-06-memperbarui-kurs-valuta-xe)
 - [`5b4086b` · 2026-12-05 — Memperbarui kurs valuta XE](#5b4086b-2026-12-05-memperbarui-kurs-valuta-xe)
@@ -56,7 +57,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-07: Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan
+## 2026-12-08: Tanggal grafik terbaca di ponsel dan kursor koin
+
+Mencegah label tanggal grafik kendali saling bertabrakan di layar sempit dan menambahkan kursor koin.
+
+### Ringkasan perubahan
+
+- **Label sumbu x (`index.html`):** di lebar 390px label tercetak `Apr 2021Oct 2022Apr 2024`; Chart.js kini memberi jarak 18px dan menampilkan paling banyak empat label di bawah 560px.
+- **Kursor kustom (`index.html`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya. Koin berwarna amber seperti titik terkendali dan menjadi merah di atas elemen yang bisa diklik seperti titik di luar kendali.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `index.html` — Jarak label sumbu di layar sempit, kursor koin
+
+---
+
+## `948350f` (2026-12-07): Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan
 
 Mengganti tombol tema teks-dan-simbol dengan tombol bulan/matahari bundar beranimasi di dalam `.control-pill` buram, serta merombak kedua catatan perubahan lengkap dengan daftar isi klikabel dan rincian per commit.
 
