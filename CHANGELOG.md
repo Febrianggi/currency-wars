@@ -2,46 +2,23 @@
 
 **English** · [Bahasa Indonesia](CHANGELOG.id.md)
 
-Commit-by-commit change history and modified files in this repository (newest first).
+Commit-by-commit change history and modified files in this repository (newest first). The hourly automated data commits (`Update XE rates` by `github-actions[bot]`) are not listed; they only refresh `data/rates.json`.
 
 Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Readable chart dates on phones and coin cursor](#2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
+- [2026-12-10 — Leave automated data commits out of the changelog](#2026-12-10-leave-automated-data-commits-out-of-the-changelog)
+- [`9495c39` · 2026-12-08 — Readable chart dates on phones and coin cursor](#9495c39-2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
 - [`948350f` · 2026-12-07 — Standardize circular theme toggle in control pill and expand changelogs](#948350f-2026-12-07-standardize-circular-theme-toggle-in-control-pill-and-expand-changelogs)
 - [`1e93d16` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#1e93d16-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
-- [`347b2e1` · 2026-12-06 — Update XE exchange rates](#347b2e1-2026-12-06-update-xe-exchange-rates)
-- [`5b4086b` · 2026-12-05 — Update XE exchange rates](#5b4086b-2026-12-05-update-xe-exchange-rates)
-- [`639d613` · 2026-12-04 — Update XE exchange rates](#639d613-2026-12-04-update-xe-exchange-rates)
-- [`eb2f31d` · 2026-12-03 — Update XE exchange rates](#eb2f31d-2026-12-03-update-xe-exchange-rates)
-- [`cbb72fd` · 2026-12-02 — Update XE exchange rates](#cbb72fd-2026-12-02-update-xe-exchange-rates)
-- [`52bfe2a` · 2026-12-01 — Update XE exchange rates](#52bfe2a-2026-12-01-update-xe-exchange-rates)
-- [`2ddb954` · 2026-11-30 — Update XE exchange rates](#2ddb954-2026-11-30-update-xe-exchange-rates)
 - [`e4556a5` · 2026-11-30 — Clean dead dashboard code and support Global Data workbooks](#e4556a5-2026-11-30-clean-dead-dashboard-code-and-support-global-data-workbooks)
-- [`2841548` · 2026-11-29 — Update XE exchange rates](#2841548-2026-11-29-update-xe-exchange-rates)
-- [`c568cf4` · 2026-11-28 — Update XE exchange rates](#c568cf4-2026-11-28-update-xe-exchange-rates)
-- [`542f613` · 2026-11-27 — Update XE exchange rates](#542f613-2026-11-27-update-xe-exchange-rates)
 - [`3169dc7` · 2026-11-26 — Add key findings and local run guide to bilingual README](#3169dc7-2026-11-26-add-key-findings-and-local-run-guide-to-bilingual-readme)
-- [`143ea20` · 2026-11-26 — Update XE exchange rates](#143ea20-2026-11-26-update-xe-exchange-rates)
-- [`5592ade` · 2026-11-25 — Update XE exchange rates](#5592ade-2026-11-25-update-xe-exchange-rates)
-- [`4ad6e4c` · 2026-11-24 — Update XE exchange rates](#4ad6e4c-2026-11-24-update-xe-exchange-rates)
-- [`376124a` · 2026-11-23 — Update XE exchange rates](#376124a-2026-11-23-update-xe-exchange-rates)
-- [`2b9b264` · 2026-11-22 — Update XE exchange rates](#2b9b264-2026-11-22-update-xe-exchange-rates)
-- [`daef8fd` · 2026-11-21 — Update XE exchange rates](#daef8fd-2026-11-21-update-xe-exchange-rates)
 - [`53390ed` · 2026-11-21 — Add Indonesian README and cross-language switcher](#53390ed-2026-11-21-add-indonesian-readme-and-cross-language-switcher)
-- [`821573e` · 2026-11-20 — Update XE exchange rates](#821573e-2026-11-20-update-xe-exchange-rates)
-- [`0a7bf1b` · 2026-11-19 — Update XE exchange rates](#0a7bf1b-2026-11-19-update-xe-exchange-rates)
-- [`ab2a203` · 2026-11-18 — Update XE exchange rates](#ab2a203-2026-11-18-update-xe-exchange-rates)
-- [`cdd2503` · 2026-11-17 — Update XE exchange rates](#cdd2503-2026-11-17-update-xe-exchange-rates)
-- [`2137f08` · 2026-11-16 — Update XE exchange rates](#2137f08-2026-11-16-update-xe-exchange-rates)
 - [`a6b51a9` · 2026-11-15 — Add mobile currency picker bottom sheet](#a6b51a9-2026-11-15-add-mobile-currency-picker-bottom-sheet)
 - [`986d800` · 2026-11-15 — Fix floating control panel behavior](#986d800-2026-11-15-fix-floating-control-panel-behavior)
 - [`8361a5f` · 2026-11-15 — Fix status column layout and add site favicons](#8361a5f-2026-11-15-fix-status-column-layout-and-add-site-favicons)
 - [`66a4c4e` · 2026-11-15 — Update dashboard control bar](#66a4c4e-2026-11-15-update-dashboard-control-bar)
-- [`e1d4bc3` · 2026-11-15 — Update XE exchange rates](#e1d4bc3-2026-11-15-update-xe-exchange-rates)
-- [`8242ac0` · 2026-11-14 — Update XE exchange rates](#8242ac0-2026-11-14-update-xe-exchange-rates)
-- [`1c9f9de` · 2026-11-13 — Update XE exchange rates](#1c9f9de-2026-11-13-update-xe-exchange-rates)
 - [`bf813d2` · 2026-11-13 — Redesign dashboard, rename to Currency Wars, and add live XE automation](#bf813d2-2026-11-13-redesign-dashboard-rename-to-currency-wars-and-add-live-xe-automation)
 - [`610c6bf` · 2026-11-07 — Trim redundant file notes in README](#610c6bf-2026-11-07-trim-redundant-file-notes-in-readme)
 - [`9842208` · 2026-11-07 — Update workbook wording in README](#9842208-2026-11-07-update-workbook-wording-in-readme)
@@ -57,7 +34,18 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-08: Readable chart dates on phones and coin cursor
+## 2026-12-10: Leave automated data commits out of the changelog
+
+Removed every `Update XE rates` entry made by `github-actions[bot]` from both changelogs, so the history shows only the real changes to the dashboard, scripts, and docs. The intro now says these data commits are left out.
+
+### Changed files (2)
+
+- `M` `CHANGELOG.md` — Removed automated data entries and their Contents links, noted the rule in the intro, backfilled the previous commit hash, added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `9495c39` (2026-12-08): Readable chart dates on phones and coin cursor
 
 Stopped the control-chart date labels from running into each other on narrow screens and added a coin cursor.
 
@@ -106,62 +94,6 @@ Introduced commit-by-commit bilingual changelogs covering all 45 prior commits a
 - `M` `README.id.md` — Updated Indonesian README documentation
 - `M` `README.md` — Added changelog link to English README
 
-## `347b2e1` (2026-12-06): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-06.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `5b4086b` (2026-12-05): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-05.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `639d613` (2026-12-04): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-04.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `eb2f31d` (2026-12-03): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-03.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `cbb72fd` (2026-12-02): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-02.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `52bfe2a` (2026-12-01): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-12-01.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `2ddb954` (2026-11-30): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-30.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
 ## `e4556a5` (2026-11-30): Clean dead dashboard code and support Global Data workbooks
 
 Removed dead sticky-toolbar CSS and unused JS helpers in `index.html`, removed unused parser state in `scripts/xe_scraper.py`, and updated `parseModel()` and the Colab notebook to support single-sheet `Global Data` workbooks consistently.
@@ -178,30 +110,6 @@ Removed dead sticky-toolbar CSS and unused JS helpers in `index.html`, removed u
 - `M` `scripts/update_data.py` — Cleaned up Global Data workbook handling in data updater
 - `M` `scripts/xe_scraper.py` — Removed unused _depth counter from _Page HTML parser
 
-## `2841548` (2026-11-29): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-29.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `c568cf4` (2026-11-28): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-28.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `542f613` (2026-11-27): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-27.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
 ## `3169dc7` (2026-11-26): Add key findings and local run guide to bilingual README
 
 Updated both `README.md` and `README.id.md` to highlight IDR control-chart findings near the top and document local HTTP server and scraper test steps.
@@ -216,54 +124,6 @@ Updated both `README.md` and `README.id.md` to highlight IDR control-chart findi
 - `M` `README.id.md` — Updated Indonesian README documentation
 - `M` `README.md` — Updated English README documentation
 
-## `143ea20` (2026-11-26): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-26.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `5592ade` (2026-11-25): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-25.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `4ad6e4c` (2026-11-24): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-24.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `376124a` (2026-11-23): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-23.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `2b9b264` (2026-11-22): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-22.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `daef8fd` (2026-11-21): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-21.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
 ## `53390ed` (2026-11-21): Add Indonesian README and cross-language switcher
 
 Added a full Indonesian translation of the project documentation (`README.id.md`) and linked both READMEs via a top language switcher.
@@ -277,46 +137,6 @@ Added a full Indonesian translation of the project documentation (`README.id.md`
 
 - `A` `README.id.md` — Added Indonesian README translation
 - `M` `README.md` — Updated English README documentation
-
-## `821573e` (2026-11-20): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-20.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `0a7bf1b` (2026-11-19): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-19.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `ab2a203` (2026-11-18): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-18.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `cdd2503` (2026-11-17): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-17.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `2137f08` (2026-11-16): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-16.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
 
 ## `a6b51a9` (2026-11-15): Add mobile currency picker bottom sheet
 
@@ -372,30 +192,6 @@ Made `#toolbar` sticky beneath the topbar and added live control-limit status ch
 ### Changed files (1)
 
 - `M` `index.html` — Updated dashboard UI, styles, chart logic, or workbook parser
-
-## `e1d4bc3` (2026-11-15): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-15.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `8242ac0` (2026-11-14): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-14.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
-
-## `1c9f9de` (2026-11-13): Update XE exchange rates
-
-Updated `data/rates.json` with the automated XE exchange rates reading for 2026-11-13.
-
-### Changed files (1)
-
-- `M` `data/rates.json` — Updated monthly/daily XE exchange rate snapshot against SDR
 
 ## `bf813d2` (2026-11-13): Redesign dashboard, rename to Currency Wars, and add live XE automation
 

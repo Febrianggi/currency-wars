@@ -2,46 +2,23 @@
 
 [English](CHANGELOG.md) · **Bahasa Indonesia**
 
-Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori ini (terbaru di atas).
+Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori ini (terbaru di atas). Commit data otomatis per jam (`Update XE rates` oleh `github-actions[bot]`) tidak dicantumkan; commit itu hanya memperbarui `data/rates.json`.
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
+- [2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
+- [`9495c39` · 2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#9495c39-2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
 - [`948350f` · 2026-12-07 — Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan](#948350f-2026-12-07-menyeragamkan-tombol-tema-bundar-di-kapsul-kontrol-dan-memperluas-catatan-perubahan)
 - [`1e93d16` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkan dari README](#1e93d16-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkan-dari-readme)
-- [`347b2e1` · 2026-12-06 — Memperbarui kurs valuta XE](#347b2e1-2026-12-06-memperbarui-kurs-valuta-xe)
-- [`5b4086b` · 2026-12-05 — Memperbarui kurs valuta XE](#5b4086b-2026-12-05-memperbarui-kurs-valuta-xe)
-- [`639d613` · 2026-12-04 — Memperbarui kurs valuta XE](#639d613-2026-12-04-memperbarui-kurs-valuta-xe)
-- [`eb2f31d` · 2026-12-03 — Memperbarui kurs valuta XE](#eb2f31d-2026-12-03-memperbarui-kurs-valuta-xe)
-- [`cbb72fd` · 2026-12-02 — Memperbarui kurs valuta XE](#cbb72fd-2026-12-02-memperbarui-kurs-valuta-xe)
-- [`52bfe2a` · 2026-12-01 — Memperbarui kurs valuta XE](#52bfe2a-2026-12-01-memperbarui-kurs-valuta-xe)
-- [`2ddb954` · 2026-11-30 — Memperbarui kurs valuta XE](#2ddb954-2026-11-30-memperbarui-kurs-valuta-xe)
 - [`e4556a5` · 2026-11-30 — Membersihkan kode dashboard tak terpakai dan mendukung workbook Global Data](#e4556a5-2026-11-30-membersihkan-kode-dashboard-tak-terpakai-dan-mendukung-workbook-global-data)
-- [`2841548` · 2026-11-29 — Memperbarui kurs valuta XE](#2841548-2026-11-29-memperbarui-kurs-valuta-xe)
-- [`c568cf4` · 2026-11-28 — Memperbarui kurs valuta XE](#c568cf4-2026-11-28-memperbarui-kurs-valuta-xe)
-- [`542f613` · 2026-11-27 — Memperbarui kurs valuta XE](#542f613-2026-11-27-memperbarui-kurs-valuta-xe)
 - [`3169dc7` · 2026-11-26 — Menambahkan temuan utama dan panduan menjalankan di lokal pada README dwibahasa](#3169dc7-2026-11-26-menambahkan-temuan-utama-dan-panduan-menjalankan-di-lokal-pada-readme-dwibahasa)
-- [`143ea20` · 2026-11-26 — Memperbarui kurs valuta XE](#143ea20-2026-11-26-memperbarui-kurs-valuta-xe)
-- [`5592ade` · 2026-11-25 — Memperbarui kurs valuta XE](#5592ade-2026-11-25-memperbarui-kurs-valuta-xe)
-- [`4ad6e4c` · 2026-11-24 — Memperbarui kurs valuta XE](#4ad6e4c-2026-11-24-memperbarui-kurs-valuta-xe)
-- [`376124a` · 2026-11-23 — Memperbarui kurs valuta XE](#376124a-2026-11-23-memperbarui-kurs-valuta-xe)
-- [`2b9b264` · 2026-11-22 — Memperbarui kurs valuta XE](#2b9b264-2026-11-22-memperbarui-kurs-valuta-xe)
-- [`daef8fd` · 2026-11-21 — Memperbarui kurs valuta XE](#daef8fd-2026-11-21-memperbarui-kurs-valuta-xe)
 - [`53390ed` · 2026-11-21 — Menambahkan README bahasa Indonesia dan tautan pengalih bahasa](#53390ed-2026-11-21-menambahkan-readme-bahasa-indonesia-dan-tautan-pengalih-bahasa)
-- [`821573e` · 2026-11-20 — Memperbarui kurs valuta XE](#821573e-2026-11-20-memperbarui-kurs-valuta-xe)
-- [`0a7bf1b` · 2026-11-19 — Memperbarui kurs valuta XE](#0a7bf1b-2026-11-19-memperbarui-kurs-valuta-xe)
-- [`ab2a203` · 2026-11-18 — Memperbarui kurs valuta XE](#ab2a203-2026-11-18-memperbarui-kurs-valuta-xe)
-- [`cdd2503` · 2026-11-17 — Memperbarui kurs valuta XE](#cdd2503-2026-11-17-memperbarui-kurs-valuta-xe)
-- [`2137f08` · 2026-11-16 — Memperbarui kurs valuta XE](#2137f08-2026-11-16-memperbarui-kurs-valuta-xe)
 - [`a6b51a9` · 2026-11-15 — Menambahkan panel pemilih mata uang khusus tampilan ponsel](#a6b51a9-2026-11-15-menambahkan-panel-pemilih-mata-uang-khusus-tampilan-ponsel)
 - [`986d800` · 2026-11-15 — Memperbaiki perilaku panel kontrol](#986d800-2026-11-15-memperbaiki-perilaku-panel-kontrol)
 - [`8361a5f` · 2026-11-15 — Memperbaiki kolom status dan menambahkan favicon situs](#8361a5f-2026-11-15-memperbaiki-kolom-status-dan-menambahkan-favicon-situs)
 - [`66a4c4e` · 2026-11-15 — Memperbarui bilah kontrol dashboard](#66a4c4e-2026-11-15-memperbarui-bilah-kontrol-dashboard)
-- [`e1d4bc3` · 2026-11-15 — Memperbarui kurs valuta XE](#e1d4bc3-2026-11-15-memperbarui-kurs-valuta-xe)
-- [`8242ac0` · 2026-11-14 — Memperbarui kurs valuta XE](#8242ac0-2026-11-14-memperbarui-kurs-valuta-xe)
-- [`1c9f9de` · 2026-11-13 — Memperbarui kurs valuta XE](#1c9f9de-2026-11-13-memperbarui-kurs-valuta-xe)
 - [`bf813d2` · 2026-11-13 — Mendesain ulang dashboard, menamai Currency Wars, dan menambah otomatisasi data XE](#bf813d2-2026-11-13-mendesain-ulang-dashboard-menamai-currency-wars-dan-menambah-otomatisasi-data-xe)
 - [`610c6bf` · 2026-11-07 — Merapikan catatan daftar berkas di README](#610c6bf-2026-11-07-merapikan-catatan-daftar-berkas-di-readme)
 - [`9842208` · 2026-11-07 — Memperbarui redaksi keterangan workbook di README](#9842208-2026-11-07-memperbarui-redaksi-keterangan-workbook-di-readme)
@@ -57,7 +34,18 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-08: Tanggal grafik terbaca di ponsel dan kursor koin
+## 2026-12-10: Mengeluarkan commit data otomatis dari catatan perubahan
+
+Menghapus semua entri `Update XE rates` buatan `github-actions[bot]` dari kedua catatan perubahan, sehingga riwayat hanya berisi perubahan nyata pada dashboard, skrip, dan dokumentasi. Pembuka catatan kini menyebutkan bahwa commit data ini tidak dicantumkan.
+
+### Berkas berubah (2)
+
+- `M` `CHANGELOG.md` — Menghapus entri data otomatis beserta tautan Contents-nya, mencatat aturan di pembuka, mengisi hash commit sebelumnya, menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `9495c39` (2026-12-08): Tanggal grafik terbaca di ponsel dan kursor koin
 
 Mencegah label tanggal grafik kendali saling bertabrakan di layar sempit dan menambahkan kursor koin.
 
@@ -106,62 +94,6 @@ Membuat catatan perubahan dwibahasa per commit yang mencakup seluruh 45 commit s
 - `M` `README.id.md` — Memperbarui dokumentasi README bahasa Indonesia
 - `M` `README.md` — Menambahkan tautan catatan perubahan di README bahasa Inggris
 
-## `347b2e1` (2026-12-06): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-06.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `5b4086b` (2026-12-05): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-05.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `639d613` (2026-12-04): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-04.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `eb2f31d` (2026-12-03): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-03.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `cbb72fd` (2026-12-02): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-02.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `52bfe2a` (2026-12-01): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-12-01.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `2ddb954` (2026-11-30): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-30.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
 ## `e4556a5` (2026-11-30): Membersihkan kode dashboard tak terpakai dan mendukung workbook Global Data
 
 Menghapus CSS bilah tempel tak terpakai dan fungsi JS mati di `index.html`, membersihkan status parser tak terpakai di `scripts/xe_scraper.py`, serta memperbarui `parseModel()` dan notebook Colab agar mendukung workbook satu lembar `Global Data` secara konsisten.
@@ -178,30 +110,6 @@ Menghapus CSS bilah tempel tak terpakai dan fungsi JS mati di `index.html`, memb
 - `M` `scripts/update_data.py` — Merapikan penanganan workbook Global Data pada skrip pembaru
 - `M` `scripts/xe_scraper.py` — Menghapus penghitung _depth tak terpakai dari parser HTML _Page
 
-## `2841548` (2026-11-29): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-29.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `c568cf4` (2026-11-28): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-28.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `542f613` (2026-11-27): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-27.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
 ## `3169dc7` (2026-11-26): Menambahkan temuan utama dan panduan menjalankan di lokal pada README dwibahasa
 
 Memperbarui `README.md` dan `README.id.md` untuk menonjolkan temuan utama peta kendali IDR di bagian atas serta mendokumentasikan server HTTP lokal dan perintah pengujian scraper.
@@ -216,54 +124,6 @@ Memperbarui `README.md` dan `README.id.md` untuk menonjolkan temuan utama peta k
 - `M` `README.id.md` — Memperbarui dokumentasi README bahasa Indonesia
 - `M` `README.md` — Memperbarui dokumentasi README bahasa Inggris
 
-## `143ea20` (2026-11-26): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-26.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `5592ade` (2026-11-25): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-25.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `4ad6e4c` (2026-11-24): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-24.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `376124a` (2026-11-23): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-23.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `2b9b264` (2026-11-22): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-22.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `daef8fd` (2026-11-21): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-21.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
 ## `53390ed` (2026-11-21): Menambahkan README bahasa Indonesia dan tautan pengalih bahasa
 
 Menambahkan terjemahan lengkap dokumentasi proyek berbahasa Indonesia (`README.id.md`) dan menautkan kedua README melalui pengalih bahasa di bagian atas.
@@ -277,46 +137,6 @@ Menambahkan terjemahan lengkap dokumentasi proyek berbahasa Indonesia (`README.i
 
 - `A` `README.id.md` — Menambahkan terjemahan README bahasa Indonesia
 - `M` `README.md` — Memperbarui dokumentasi README bahasa Inggris
-
-## `821573e` (2026-11-20): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-20.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `0a7bf1b` (2026-11-19): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-19.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `ab2a203` (2026-11-18): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-18.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `cdd2503` (2026-11-17): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-17.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `2137f08` (2026-11-16): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-16.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
 
 ## `a6b51a9` (2026-11-15): Menambahkan panel pemilih mata uang khusus tampilan ponsel
 
@@ -372,30 +192,6 @@ Menjadikan `#toolbar` menempel di bawah bilah atas dan menambahkan lencana statu
 ### Berkas berubah (1)
 
 - `M` `index.html` — Memperbarui antarmuka, gaya, logika grafik, atau pembaca workbook dashboard
-
-## `e1d4bc3` (2026-11-15): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-15.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `8242ac0` (2026-11-14): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-14.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
-
-## `1c9f9de` (2026-11-13): Memperbarui kurs valuta XE
-
-Memperbarui `data/rates.json` dengan pembacaan otomatis kurs mata uang XE tanggal 2026-11-13.
-
-### Berkas berubah (1)
-
-- `M` `data/rates.json` — Memperbarui cuplikan kurs valuta XE bulanan/harian terhadap SDR
 
 ## `bf813d2` (2026-11-13): Mendesain ulang dashboard, menamai Currency Wars, dan menambah otomatisasi data XE
 
