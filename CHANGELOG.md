@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-10 — Leave automated data commits out of the changelog](#2026-12-10-leave-automated-data-commits-out-of-the-changelog)
+- [2026-12-12: Separate live rates from full years and skip invalid ranks](#2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
+- [`0136d0c` · 2026-12-10 — Leave automated data commits out of the changelog](#0136d0c-2026-12-10-leave-automated-data-commits-out-of-the-changelog)
 - [`9495c39` · 2026-12-08 — Readable chart dates on phones and coin cursor](#9495c39-2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
 - [`948350f` · 2026-12-07 — Standardize circular theme toggle in control pill and expand changelogs](#948350f-2026-12-07-standardize-circular-theme-toggle-in-control-pill-and-expand-changelogs)
 - [`1e93d16` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#1e93d16-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
@@ -34,7 +35,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-10: Leave automated data commits out of the changelog
+## 2026-12-12: Separate live rates from full years and skip invalid ranks
+
+The latest quote enters the default limits. Annual comparisons require twelve distinct month ends.
+
+### What changed
+
+- **Method (`index.html`)** Exclude invalid standard deviations from ranking, limits and normal status.
+- **Interpretation (`README.md`)** Date the comparison with and without the latest quote.
+
+### Changed files (5)
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Date the comparison with and without the latest quote.
+- `M` `README.md` — Date the comparison with and without the latest quote.
+- `M` `index.html` — Exclude invalid standard deviations from ranking, limits and normal status.
+
+## `0136d0c` (2026-12-10): Leave automated data commits out of the changelog
 
 Removed every `Update XE rates` entry made by `github-actions[bot]` from both changelogs, so the history shows only the real changes to the dashboard, scripts, and docs. The intro now says these data commits are left out.
 

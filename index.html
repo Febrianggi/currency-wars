@@ -478,7 +478,9 @@ const NAMES={"USD": "US dollar", "EUR": "Euro", "GBP": "Pound sterling", "INR": 
 const METAL=new Set(['XAU','XAG','XPT','XPD']),CRYPTO=new Set(['ADA','BCH','BTC','ETH','LTC','UNI','XBT','XLM']),ASEAN10=['SGD','MYR','THB','PHP','IDR','VND','LAK','BND','MMK','KHR'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0}),nf2=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),nf4=new Intl.NumberFormat('en-US',{maximumFractionDigits:4});
-const sg=v=>(v>=0?'+':'')+v.toFixed(2);
+const unavailable='Cannot be computed';
+const validSD=s=>Number.isFinite(s)&&s>0;
+const sg=v=>!Number.isFinite(v)?'n/a':(v>=0?'+':'')+v.toFixed(2);
 const mon=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
 const mean=a=>a.reduce((s,e)=>s+e,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,e)=>s+(e-m)*(e-m),0)/(a.length-1))};
 const root=document.documentElement,css=n=>getComputedStyle(root).getPropertyValue(n).trim();
@@ -490,8 +492,8 @@ function toISO(v){
   if(v instanceof Date&&!isNaN(v)){return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0')}
   if(typeof v==='number'&&v>20000&&v<80000){const p=XLSX.SSF.parse_date_code(v);return p.y+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0')}
   const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+'-'+m[2]+'-'+m[3]:null}
-function zSeries(v){const m=mean(v),s=sd(v);return{m,s,z:v.map(x=>(x-m)/s)}}
-function parseModel(S){
+function zSeries(v){const m=mean(v),s=v.every(x=>x===v[0])?0:sd(v);return{m,s,z:v.map(x=>validSD(s)?(x-m)/s:null)}}
+function parseModel(S,liveD=null){
   const wName=S['Global Data']?'Global Data':S['Data Dunia']?'Data Dunia':null;
   if(!wName)throw new Error('Missing sheet: Global Data (or Data Dunia). Place dates in column A and currency codes in row 1.');
   const M={};
@@ -526,20 +528,25 @@ function parseModel(S){
     ac.forEach(c=>{aZ[c]=M.wZ[c]});
   }
   M.aDates=aDates;M.aCodes=ac;M.aZ=aZ;
-  /* years with a full 12 months */
-  const cnt={};M.wDates.forEach(d=>cnt[d.slice(0,4)]=(cnt[d.slice(0,4)]||0)+1);
-  M.years=Object.keys(cnt).filter(y=>cnt[y]===12).sort();
+  // Keep the latest quote in the limits. Only closed months enter annual summaries.
+  const monthEnd=d=>d!==liveD && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(d) &&
+    Number(d.slice(8))===new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7),0)).getUTCDate();
+  const closed=(dates,y)=>new Map(dates.flatMap((d,i)=>monthEnd(d)&&d.startsWith(y+'-')?[[d.slice(0,7),i]]:[]));
+  M.years=[...new Set(M.wDates.map(d=>d.slice(0,4)))].filter(y=>closed(M.wDates,y).size===12).sort();
   /* limits from summary sheets, with a fallback */
   const lim=(sh,n)=>{const r=S[sh]&&S[sh][1];if(r&&typeof r[7]==='number'&&typeof r[8]==='number'&&typeof r[6]==='number')return{cl:r[6],u:r[7],l:r[8],src:sh};const u=2*Math.sqrt((n-1)/n);return{cl:0,u:u,l:-u,src:'computed'}};
   M.gLim=lim('IDR VS Global',wdr.length);M.aLim=lim('IDR VS ASEAN',aDates.length);
   /* z tables */
-  const yz=(dates,z,y)=>{const v=z.filter((_,i)=>dates[i].slice(0,4)===y);return v.length?mean(v):null};
+  const yz=(dates,z,y)=>{
+    const values=[...closed(dates,y).values()].map(i=>z[i]);
+    return values.length===12&&values.every(Number.isFinite)?mean(values):null;
+  };
   const build=(codes,Z,dates,L,ranked)=>{
     const out={};const per=['Latest',...M.years];
     per.forEach(p=>{
       const rows=codes.map(c=>({code:c,name:NAMES[c]||c,kind:METAL.has(c)?'Precious metal':CRYPTO.has(c)?'Crypto':'Currency',z:p==='Latest'?Z[c][Z[c].length-1]:yz(dates,Z[c],p)}));
-      rows.forEach(r=>{r.status=r.z>L.u?'Above UCL':r.z<L.l?'Below LCL':'Within limits'});
-      const cur=rows.filter(r=>!ranked||r.kind==='Currency').sort((a,b)=>b.z-a.z);cur.forEach((r,i)=>{r.rank=i+1;r.n=cur.length});
+      rows.forEach(r=>{r.status=!Number.isFinite(r.z)?unavailable:r.z>L.u?'Above UCL':r.z<L.l?'Below LCL':'Within limits'});
+      const cur=rows.filter(r=>Number.isFinite(r.z)&&(!ranked||r.kind==='Currency')).sort((a,b)=>b.z-a.z);cur.forEach((r,i)=>{r.rank=i+1;r.n=cur.length});
       out[p]=rows});
     return out};
   M.W=build(wc,M.wZ,M.wDates,M.gLim,true);M.A=build(ac,M.aZ,M.aDates,M.aLim,false);
@@ -569,10 +576,20 @@ const decOf=v=>Math.abs(v)<10?3:Math.abs(v)<1000?2:0;
 const fnum=(c,v)=>{if(c==='IDR')return nf0.format(v);const m=Math.abs(M.wStat[c].m);return m<0.1?v.toLocaleString('en-US',{maximumSignificantDigits:4}):v.toLocaleString('en-US',{maximumFractionDigits:decOf(m)})};
 const fv=(c,v)=>c==='IDR'?'Rp '+nf0.format(v):fnum(c,v)+' '+c;
 function series(c){if(c==='IDR'&&M.idr)return M.idr.map(r=>({d:r.d,v:r.v}));return M.wDates.map((d,i)=>({d,v:M.wRaw[c][i]}))}
-function sStats(c){const s=series(c).map(r=>r.v),cl=mean(s),sdv=sd(s);return{cl,sd:sdv,u:cl+M.L*sdv,l:cl-M.L*sdv,n:s.length}}
+function sStats(c){const s=series(c).map(r=>r.v),cl=mean(s),sdv=s.every(v=>v===s[0])?0:sd(s);return{cl,sd:sdv,u:cl+M.L*sdv,l:cl-M.L*sdv,n:s.length}}
 function ccWin(){const all=series(st.country),n=all.length,S=sStats(st.country);st.ccTo=Math.min(st.ccTo,n-1);st.ccFrom=Math.min(st.ccFrom,st.ccTo);const rows=all.slice(st.ccFrom,st.ccTo+1);let cl=S.cl,u=S.u,l=S.l;if(st.recalc&&rows.length>=3){const v=rows.map(r=>r.v);cl=mean(v);const s=sd(v);u=cl+M.L*s;l=cl-M.L*s}return{all,rows,cl,u,l,S}}
 function renderHero(){
   const c=st.country,all=series(c),S=sStats(c),n=all.length,last=all[n-1],prev=all[n-2],hi=all.filter(r=>r.v>S.u).length,lo=all.filter(r=>r.v<S.l).length,mx=all.reduce((a,b)=>b.v>a.v?b:a);
+  if(!validSD(S.sd)){
+    $('#heroTitle').textContent=c+' · '+unavailable;
+    $('#heroBig').textContent=fv(c,last.v);
+    $('#heroPillTxt').textContent=unavailable;
+    $('#heroPill').className='pill';
+    $('#heroText').textContent='A positive, finite standard deviation is required for limits, z-scores and ranking.';
+    $('#meter').replaceChildren();$('#kpis').replaceChildren();
+    $('#h1t').textContent=c+' per SDR · '+unavailable;
+    return;
+  }
   const s=last.v>S.u?'above':last.v<S.l?'below':'within';
   $('#heroKicker').textContent=c+' per one SDR · '+(last.d===M.liveD?'live, '+dmy(last.d):mon(last.d));
   $('#heroTitle').textContent=nm(c)+' ('+c+') is '+(s==='above'?'out of control on the weak side':s==='below'?'out of control on the strong side':'in control');
@@ -580,6 +597,7 @@ function renderHero(){
   $('#heroPill').className='pill '+(s==='above'?'bad':s==='below'?'low':'');$('#heroPillTxt').textContent=s==='above'?'Above the upper limit':s==='below'?'Below the lower limit':'Inside the limits';
   const ch=last.v-prev.v;
   $('#heroText').textContent='One SDR costs '+fv(c,last.v)+', '+(ch>=0?'up ':'down ')+fnum(c,Math.abs(ch))+(last.d===M.liveD?' from the last month end. ':' from the month before. ')+'The control limits are '+fv(c,S.l)+' and '+fv(c,S.u)+', set '+M.L+' standard deviations either side of the mean of '+fv(c,S.cl)+'. '+(hi+lo)+' of '+n+' months fell outside them.';
+  if(M.liveD)$('#heroText').textContent+=' The default limits include the live quote. Annual averages exclude it.';
   const w=S.u-S.l,lo0=S.l-0.45*w,hi0=S.u+0.45*w,p=v=>Math.max(2,Math.min(98,(v-lo0)/(hi0-lo0)*100)),pa=p(S.l),pb=p(S.u);
   $('#meter').innerHTML='<div class="mz"><i class="a" style="width:'+pa+'%"></i><i class="b" style="width:'+(pb-pa)+'%"></i><i class="c" style="width:'+(100-pb)+'%"></i></div>'+
     '<div class="tick" style="left:'+pa+'%"></div><div class="tick" style="left:'+pb+'%"></div><div class="tick cl" style="left:'+p(S.cl)+'%"></div>'+
@@ -591,9 +609,9 @@ function fillRange(){const all=series(st.country);['ccFrom','ccTo'].forEach(id=>
 function drawCC(){
   const c=st.country,w=ccWin(),rows=w.rows;if(!rows.length)return;const out=r=>r.v>w.u||r.v<w.l,pc=r=>out(r)?css('--bad'):css('--idr');
   mk('cIdr',{type:'line',data:{labels:rows.map(r=>mm(r.d)),datasets:[{label:c+' per SDR',data:rows.map(r=>r.v),borderColor:css('--idr'),backgroundColor:css('--idr'),borderWidth:2.4,tension:0,pointRadius:rows.map(r=>out(r)?7:3),pointHoverRadius:8,pointBackgroundColor:rows.map(pc),pointBorderColor:rows.map(pc),order:1},...limitDs(rows.length,w.u,w.l),clDs(rows.length,w.cl)]},
-    options:{...baseOpt('',c+' per SDR'),interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:q=>q.dataset.label+': '+fnum(c,q.parsed.y),afterBody:i=>{const r=rows[i[0].dataIndex];return 'Status: '+(r.v>w.u?'Above UCL':r.v<w.l?'Below LCL':'Within limits')+' ('+sg((r.v-w.cl)/((w.u-w.cl)/M.L))+' standard deviations)'}}}}}});
+    options:{...baseOpt('',c+' per SDR'),interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:q=>q.dataset.label+': '+fnum(c,q.parsed.y),afterBody:i=>{const r=rows[i[0].dataIndex];return 'Status: '+(!(w.u>w.l)?unavailable:r.v>w.u?'Above UCL':r.v<w.l?'Below LCL':'Within limits')+' ('+sg((r.v-w.cl)/((w.u-w.cl)/M.L))+' standard deviations)'}}}}}});
   const hi=rows.filter(r=>r.v>w.u).length,lo=rows.filter(r=>r.v<w.l).length;
-  $('#ccNote').textContent='Showing '+rows.length+' months from '+mon(rows[0].d)+' to '+mon(rows[rows.length-1].d)+'. Outside the limits: '+(hi+lo)+' ('+hi+' above UCL, '+lo+' below LCL). Limits in view: '+fnum(c,w.l)+' to '+fnum(c,w.u)+(st.recalc?' (recomputed for this range).':' (full period).');
+  $('#ccNote').textContent=!(w.u>w.l)?unavailable+' · no variation in this interval.':'Showing '+rows.length+' months from '+mon(rows[0].d)+' to '+mon(rows[rows.length-1].d)+'. Outside the limits: '+(hi+lo)+' ('+hi+' above UCL, '+lo+' below LCL). Limits in view: '+fnum(c,w.l)+' to '+fnum(c,w.u)+(st.recalc?' (recomputed for this range).':' (full period).');
   const oo=rows.filter(out);$('#ooc').innerHTML=oo.length?'<span class="lbl">Out of control:</span>'+oo.map(r=>'<span class="chip '+(r.v>w.u?'hi':'lo')+'">'+esc(mon(r.d))+'</span>').join(''):'<span class="lbl">No month is out of control in this range.</span>';
   $$('#ccPre button').forEach(b=>{const n=+b.dataset.p,len=w.all.length;b.classList.toggle('on',st.ccTo===len-1&&st.ccFrom===(n?Math.max(0,len-n):0))})}
 
@@ -615,7 +633,7 @@ function renderWorld(){
   const rows=st.order==='z'?rows0.slice().sort((a,b)=>b.z-a.z):rows0.slice();
   const hiL=rows0.filter(r=>r.status==='Above UCL').sort((a,b)=>b.z-a.z),loL=rows0.filter(r=>r.status==='Below LCL').sort((a,b)=>a.z-b.z);
   $('#h2t').textContent=nm(c)+' vs the world';
-  $('#woK').innerHTML=[[c+' z-score',sg(me.z),perShort(st.period),me.status!=='Within limits'?'bad':'good'],['Rank (1 = weakest)',me.rank?me.rank+' of '+me.n:'not ranked',me.rank?'Among national currencies':'Metal or crypto code',''],['Out of control, weak side',hiL.length,'of '+rows0.length+' shown','bad'],['Out of control, strong side',loL.length,'of '+rows0.length+' shown',''],['Within the limits',rows0.length-hiL.length-loL.length,'of '+rows0.length+' shown','good'],['World limits','±'+nf2.format(M.gLim.u),limSrc(M.gLim),'']].map(kcard).join('');
+  $('#woK').innerHTML=[[c+' z-score',sg(me.z),perShort(st.period),me.status!=='Within limits'?'bad':'good'],['Rank (1 = weakest)',me.rank?me.rank+' of '+me.n:'not ranked',me.rank?'Among national currencies':me.status===unavailable?unavailable:'Metal or crypto code',''],['Out of control, weak side',hiL.length,'of '+rows0.length+' shown','bad'],['Out of control, strong side',loL.length,'of '+rows0.length+' shown',''],['Within the limits',rows0.filter(r=>r.status==='Within limits').length,'of '+rows0.length+' shown','good'],['World limits','±'+nf2.format(M.gLim.u),limSrc(M.gLim),'']].map(kcard).join('');
   $('#woT').textContent='World control chart for '+perLabel(st.period);
   mk('cWorld',crossCfg(rows,M.gLim,false));
   const chip=(r,k)=>'<button class="chip '+k+'" data-c="'+esc(r.code)+'" type="button" title="'+esc(r.name)+'">'+esc(r.code)+' '+sg(r.z)+'</button>';
@@ -630,7 +648,7 @@ function renderAsean(){
   const rows=M.A[st.period].slice(),me=rows.find(r=>r.code===c);
   const hi=rows.filter(r=>r.status==='Above UCL').length,lo=rows.filter(r=>r.status==='Below LCL').length;
   $('#h3t').textContent=nm(c)+' vs ASEAN';
-  $('#asK').innerHTML=[[c+' z-score',sg(me.z),perShort(st.period),me.status!=='Within limits'?'bad':'good'],['Rank (1 = weakest)',me.rank+' of '+me.n,'Among ASEAN currencies',''],['Out of control, weak side',hi,'of '+rows.length+' currencies','bad'],['Out of control, strong side',lo,'of '+rows.length+' currencies',''],['ASEAN limits','±'+nf2.format(M.aLim.u),limSrc(M.aLim),'']].map(kcard).join('');
+  $('#asK').innerHTML=[[c+' z-score',sg(me.z),perShort(st.period),me.status!=='Within limits'?'bad':'good'],['Rank (1 = weakest)',me.rank?me.rank+' of '+me.n:'not ranked','Among ASEAN currencies',''],['Out of control, weak side',hi,'of '+rows.length+' currencies','bad'],['Out of control, strong side',lo,'of '+rows.length+' currencies',''],['ASEAN limits','±'+nf2.format(M.aLim.u),limSrc(M.aLim),'']].map(kcard).join('');
   $('#asT').textContent='ASEAN control chart for '+perLabel(st.period);
   mk('cAsBar',crossCfg(rows,M.aLim,true));}
 
@@ -638,16 +656,17 @@ function renderAsean(){
 function ownCount(c){const s=sStats(c),all=series(c);return{hi:all.filter(r=>r.v>s.u).length,lo:all.filter(r=>r.v<s.l).length,n:all.length,last:all[all.length-1],s}}
 function conclusion(){
   const c=st.country,v=st.vs,p=st.period,w=M.W[p].find(r=>r.code===c),o=M.W[p].find(r=>r.code===v),a=(M.A[p]||[]).find(r=>r.code===c);
+  if(w&&!Number.isFinite(w.z))return '<p>'+esc(c)+' · '+unavailable+'. No rank is assigned.</p>';
   if(!w)return '<p>No data for this code.</p>';
   const T={'Above UCL':['above the upper limit','The currency is out of control on the weak side: it took unusually many units of it to buy one SDR compared with its own history.'],'Within limits':['inside the limits','The currency moved within its normal range.'],'Below LCL':['below the lower limit','The currency is out of control on the strong side: it took unusually few units of it to buy one SDR compared with its own history.']}[w.status];
   let h='<h3>'+esc(w.name)+' ('+esc(c)+') <span class="tag '+stTag(w.status)+'">'+esc(w.status)+'</span></h3>';
   h+='<p>In '+esc(perLabel(p))+', the '+esc(w.name)+' has a z-score of <b>'+sg(w.z)+'</b>, which is <b>'+T[0]+'</b> of ±'+nf2.format(M.gLim.u)+'. '+T[1]+'</p>';
   h+='<p><b>Against the world.</b> '+(w.rank?'Among <b>'+w.n+'</b> national currencies it ranks <b>'+w.rank+'</b> (1 is the weakest standing against its own history), so '+(w.rank-1)+' currencies sit higher.':'This code is a precious metal or a crypto asset. It is checked against the limits but not ranked with national currencies.')+'</p>';
-  h+='<p><b>Against ASEAN.</b> '+(a?'It ranks <b>'+a.rank+'</b> of '+a.n+' with a z-score of <b>'+sg(a.z)+'</b>, which is '+({'Above UCL':'above the ASEAN upper limit','Below LCL':'below the ASEAN lower limit','Within limits':'inside the ASEAN limits'})[a.status]+' of ±'+nf2.format(M.aLim.u)+'.':'It is not one of the '+M.aCodes.length+' ASEAN currencies in the workbook, so there is no ASEAN rank.')+'</p>';
-  const ys=M.years.map(y=>{const r=M.W[y].find(x=>x.code===c);return r?{y,z:r.z}:null}).filter(Boolean);
+  h+='<p><b>Against ASEAN.</b> '+(a&&!Number.isFinite(a.z)?unavailable:a?'It ranks <b>'+a.rank+'</b> of '+a.n+' with a z-score of <b>'+sg(a.z)+'</b>, which is '+({'Above UCL':'above the ASEAN upper limit','Below LCL':'below the ASEAN lower limit','Within limits':'inside the ASEAN limits'})[a.status]+' of ±'+nf2.format(M.aLim.u)+'.':'It is not one of the '+M.aCodes.length+' ASEAN currencies in the workbook, so there is no ASEAN rank.')+'</p>';
+  const ys=M.years.map(y=>{const r=M.W[y].find(x=>x.code===c);return r&&Number.isFinite(r.z)?{y,z:r.z}:null}).filter(Boolean);
   if(ys.length>=2){const d=ys[ys.length-1].z-ys[0].z;h+='<p><b>Trend.</b> Yearly average z-scores are '+ys.map(q=>'<b>'+sg(q.z)+'</b> in '+q.y).join(', ')+'. '+(Math.abs(d)<0.15?'The standing has barely moved since '+ys[0].y+'.':d>0?'The direction since '+ys[0].y+' is toward a weaker standing against the SDR.':'The direction since '+ys[0].y+' is toward a stronger standing against the SDR.')+'</p>'}
   const oc=ownCount(c);h+='<p><b>Own control chart.</b> The monthly chart is outside its limits in <b>'+(oc.hi+oc.lo)+'</b> of '+oc.n+' months ('+oc.hi+' above, '+oc.lo+' below), and the latest month ('+esc(mon(oc.last.d))+') is '+(oc.last.v>oc.s.u?'above':oc.last.v<oc.s.l?'below':'inside')+' the limits.</p>';
-  if(v!==c&&o){const d=Math.abs(o.z-w.z);h+='<p><b>Versus '+esc(nm(v))+' ('+esc(v)+').</b> It has a z-score of <b>'+sg(o.z)+'</b> in this period, so '+esc(nm(c))+' stands '+nf2.format(d)+' z-units '+(w.z<o.z?'lower':'higher')+' and '+esc(w.z<o.z?nm(v):nm(c))+' is the weaker of the two.</p>'}
+  if(v!==c&&o&&Number.isFinite(o.z)){const d=Math.abs(o.z-w.z);h+='<p><b>Versus '+esc(nm(v))+' ('+esc(v)+').</b> It has a z-score of <b>'+sg(o.z)+'</b> in this period, so '+esc(nm(c))+' stands '+nf2.format(d)+' z-units '+(w.z<o.z?'lower':'higher')+' and '+esc(w.z<o.z?nm(v):nm(c))+' is the weaker of the two.</p>'}
   return h}
 function renderExplore(){
   const c=st.country,v=st.vs;$('#concl').innerHTML=conclusion();
@@ -660,7 +679,7 @@ function renderExplore(){
   $('#exT').textContent='Monthly z-scores: '+c+(v!==c?' vs '+v:'');
   mk('cEx',{type:'line',data:{labels:M.wDates.map(mon),datasets:ds},options:{...baseOpt('','z-score'),interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{filter:i=>!['UCL','LCL','Center line'].includes(i.dataset.label),callbacks:{label:q=>q.dataset.label+': '+sg(q.parsed.y)}}}}});
   $('#exN').textContent='Each line is the monthly z-score against the world control limits of ±'+nf2.format(lim.u)+'. Red points are out of control. '+(v!==c?'Amber is '+c+' and green is '+v+'.':'Choose another currency in Compare with to add a second line.');
-  const per=['Latest',...M.years],lab=p=>p==='Latest'?'Latest month':p,get=(code,p)=>{const r=M.W[p].find(x=>x.code===code);return r?r.z:null},avgW=p=>mean(M.W[p].filter(r=>r.kind==='Currency').map(r=>r.z));
+  const per=['Latest',...M.years],lab=p=>p==='Latest'?'Latest month':p,get=(code,p)=>{const r=M.W[p].find(x=>x.code===code);return r?r.z:null},avgW=p=>mean(M.W[p].filter(r=>r.kind==='Currency'&&Number.isFinite(r.z)).map(r=>r.z));
   const line=(label,data,color,w)=>({label,data,borderColor:color,backgroundColor:color,borderWidth:w||2.4,tension:0,pointRadius:6,pointHoverRadius:8,order:1});
   const ys=[line(nm(c)+' ('+c+')',per.map(p=>get(c,p)),css('--idr'))];
   if(v!==c)ys.push(line(nm(v)+' ('+v+')',per.map(p=>get(v,p)),css('--sel')));
@@ -679,12 +698,12 @@ const stCls=r=>r.status==='Above UCL'?'hi':r.status==='Below LCL'?'lo':'in';
 
 function dataSet(){
   const f=st.dFrom,t=st.dTo,ok=d=>(!f||d>=f)&&(!t||d<=t),q=st.dQ.trim().toLowerCase(),c=st.country;
-  if(st.dTab==='idr'){const S=sStats(c),rows=series(c).map(r=>({d:r.d,v:r.v,cl:S.cl,u:S.u,l:S.l,z:(r.v-S.cl)/S.sd,status:r.v>S.u?'Above UCL':r.v<S.l?'Below LCL':'Within limits'})).filter(r=>ok(r.d)&&(!st.dSt||r.status===st.dSt)).sort(cmpBy(st.sort.idr));
+  if(st.dTab==='idr'){const S=sStats(c),rows=series(c).map(r=>({d:r.d,v:r.v,cl:S.cl,u:S.u,l:S.l,z:validSD(S.sd)?(r.v-S.cl)/S.sd:null,status:!validSD(S.sd)?unavailable:r.v>S.u?'Above UCL':r.v<S.l?'Below LCL':'Within limits'})).filter(r=>ok(r.d)&&(!st.dSt||r.status===st.dSt)).sort(cmpBy(st.sort.idr));
     return{rows,total:S.n,key:'idr',unit:'months for '+c,cols:[{k:'d',t:'Month end',l:1,f:r=>r.d+(r.d===M.liveD?' (live)':'')},{k:'v',t:c+' per SDR',f:r=>fnum(c,r.v)},{k:'cl',t:'Center line',f:r=>fnum(c,r.cl)},{k:'u',t:'UCL',f:r=>fnum(c,r.u)},{k:'l',t:'LCL',f:r=>fnum(c,r.l)},{k:'z',t:'Distance (σ)',f:r=>sg(r.z)},{k:'status',t:'Status',l:1,c:stCls}]}}
   if(st.dTab==='world'){const base=worldRows(),rows=base.filter(r=>(!q||r.code.toLowerCase().includes(q)||r.name.toLowerCase().includes(q))&&(!st.dSt||r.status===st.dSt)).sort(cmpBy(st.sort.world));
     return{rows,total:base.length,key:'world',unit:'currencies for '+perLabel(st.period),cols:[{k:'rank',t:'Rank',f:r=>r.rank==null?'n/a':r.rank},{k:'code',t:'Code',l:1},{k:'name',t:'Currency',l:1},{k:'kind',t:'Type',l:1},{k:'z',t:'z-score',f:r=>sg(r.z)},{k:'status',t:'Status',l:1,c:stCls}]}}
   const v=st.vs,zc=M.wZ[c],zv=M.wZ[v],lim=M.gLim;
-  const rows=M.wDates.map((d,i)=>({d,v:M.wRaw[c][i],z:zc[i],status:zc[i]>lim.u?'Above UCL':zc[i]<lim.l?'Below LCL':'Within limits',w:M.wRaw[v][i],wz:zv[i],wst:zv[i]>lim.u?'Above UCL':zv[i]<lim.l?'Below LCL':'Within limits'})).filter(r=>ok(r.d)&&(!st.dSt||r.status===st.dSt)).sort(cmpBy(st.sort.wm));
+  const rows=M.wDates.map((d,i)=>({d,v:M.wRaw[c][i],z:zc[i],status:!Number.isFinite(zc[i])?unavailable:zc[i]>lim.u?'Above UCL':zc[i]<lim.l?'Below LCL':'Within limits',w:M.wRaw[v][i],wz:zv[i],wst:!Number.isFinite(zv[i])?unavailable:zv[i]>lim.u?'Above UCL':zv[i]<lim.l?'Below LCL':'Within limits'})).filter(r=>ok(r.d)&&(!st.dSt||r.status===st.dSt)).sort(cmpBy(st.sort.wm));
   return{rows,total:M.wDates.length,key:'wm',unit:'months, '+c+' vs '+v,cols:[{k:'d',t:'Month end',l:1,f:r=>r.d+(r.d===M.liveD?' (live)':'')},{k:'v',t:c+' per SDR',f:r=>fnum(c,r.v)},{k:'z',t:c+' z-score',f:r=>sg(r.z)},{k:'status',t:c+' status',l:1,c:stCls},{k:'w',t:v+' per SDR',f:r=>fnum(v,r.w)},{k:'wz',t:v+' z-score',f:r=>sg(r.wz)},{k:'wst',t:v+' status',l:1,c:r=>stCls({status:r.wst})}]}}
 function renderData(){
   $$('#daTabs button').forEach(b=>b.classList.toggle('on',b.dataset.d===st.dTab));
@@ -705,17 +724,17 @@ function renderSource(){
   $('#notes').innerHTML=
    '<dt>Control chart</dt><dd>An x̄ chart on the monthly rupiah per SDR. The center line is the mean and the limits sit '+M.L+' sample standard deviations either side, which covers about 95.45% of normal variation.</dd>'+
    '<dt>Reading the rupiah</dt><dd>The rate is rupiah per one SDR, so a higher value means a weaker rupiah. A point above the UCL means the rupiah was unusually weak for its own history.</dd>'+
-   '<dt>z-scores</dt><dd>Each currency is standardized against its own monthly history, so its center line is zero. A yearly value is the average of that year\'s monthly z-scores. Years with all 12 months are used: '+esc(M.years.join(', '))+'.</dd>'+
-   '<dt>Limits</dt><dd>World limits are ±'+nf4.format(M.gLim.u)+' and ASEAN limits are ±'+nf4.format(M.aLim.u)+', '+(M.gLim.src==='computed'?'computed from the number of months':'read from the workbook ('+esc(M.gLim.src)+' and '+esc(M.aLim.src)+')')+' and applied to every period.</dd>'+(M.liveD?'<dt>Live value</dt><dd>The last point is the latest XE table ('+esc(dmy(M.liveD))+'), not a month end. It becomes a normal month-end value once the month closes.</dd>':'')+
+   '<dt>z-scores</dt><dd>Each currency is standardized against its own monthly history, so its center line is zero. A yearly value is the average of that year\'s monthly z-scores. A zero or invalid SD prevents scoring and ranking. Only years with 12 distinct month ends qualify: '+esc(M.years.join(', '))+'.</dd>'+
+   '<dt>Limits</dt><dd>World limits are ±'+nf4.format(M.gLim.u)+' and ASEAN limits are ±'+nf4.format(M.aLim.u)+', '+(M.gLim.src==='computed'?'computed from the number of months':'read from the workbook ('+esc(M.gLim.src)+' and '+esc(M.aLim.src)+')')+' and applied to every period.</dd>'+(M.liveD?'<dt>Live value</dt><dd>The last point is the latest XE table ('+esc(dmy(M.liveD))+'), not a month end. Default control limits and z-score standardization include this quote. Annual summaries exclude it. It becomes a normal month-end value once the month closes.</dd>':'')+
    '<dt>Currency set</dt><dd>The world sheet holds '+M.wCodes.length+' codes: '+M.W.Latest.filter(r=>r.kind==='Currency').length+' national currencies, '+M.W.Latest.filter(r=>r.kind==='Precious metal').length+' precious metals and '+M.W.Latest.filter(r=>r.kind==='Crypto').length+' crypto assets. Ranks cover national currencies only.</dd>'+
-   (idr25?'<dt>Rupiah in '+esc(M.years[M.years.length-1])+'</dt><dd>The yearly average z-score is '+sg(idr25.z)+', which is '+(idr25.status==='Within limits'?'inside':'outside')+' the world limits of ±'+nf2.format(M.gLim.u)+'.</dd>':'')+
+   (idr25&&Number.isFinite(idr25.z)?'<dt>Rupiah in '+esc(M.years[M.years.length-1])+'</dt><dd>The yearly average z-score is '+sg(idr25.z)+', which is '+(idr25.status==='Within limits'?'inside':'outside')+' the world limits of ±'+nf2.format(M.gLim.u)+'.</dd>':'')+
    '<dt>Months</dt><dd>'+esc(mon(M.idr[0].d))+' to '+esc(mon(M.idr[M.idr.length-1].d))+'.</dd>';
 }
 
 
 function renderStatus(){
-  const c=st.country,all=series(c),S=sStats(c),last=all[all.length-1],own=last.v>S.u?'hi':last.v<S.l?'lo':'in';
-  const ownTxt=own==='hi'?'Above UCL':own==='lo'?'Below LCL':'Within limits';
+  const c=st.country,all=series(c),S=sStats(c),last=all[all.length-1],own=!validSD(S.sd)?'na':last.v>S.u?'hi':last.v<S.l?'lo':'in';
+  const ownTxt=own==='na'?unavailable:own==='hi'?'Above UCL':own==='lo'?'Below LCL':'Within limits';
   const me=M.W[st.period]&&M.W[st.period].find(r=>r.code===c),ws=me?(me.status==='Above UCL'?'hi':me.status==='Below LCL'?'lo':'in'):'na';
   const pl=st.period==='Latest'?'latest month':st.period;
   const html='<span class="st '+own+'" title="Latest value on its own control chart"><i></i><em>'+esc(c)+(last.d===M.liveD?' live':' '+esc(mon(last.d)))+'</em><b>'+esc(fv(c,last.v))+'</b>'+ownTxt+'</span>'+
@@ -756,7 +775,7 @@ function sheetsFromStore(s){
   dates.forEach((d,r)=>{world.push([d,...cols.map(c=>c[r])]);asean.push([d,...ia.map(c=>cols[ix[c]][r])]);idr.push([d,cols[ix.IDR][r]])});
   return{S:{'Data IDR':idr,'Data ASEAN':asean,'Data Dunia':world},liveD}}
 function applyStore(s){
-  const {S,liveD}=sheetsFromStore(s),model=parseModel(S);model.liveD=liveD;
+  const {S,liveD}=sheetsFromStore(s),model=parseModel(S,liveD);model.liveD=liveD;
   LIVE.store=s;LIVE.via=false;setModel(model,{name:'Live feed (data/rates.json)',at:new Date(),kind:'live'},S)}
 const isNewer=(a,b)=>!b||a.dates.length>b.dates.length||((a.live&&a.live.asof)||'')>((b.live&&b.live.asof)||'');
 function dataUrls(){

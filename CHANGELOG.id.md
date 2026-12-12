@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
+- [2026-12-12: Memisahkan kurs sementara dari tahun penuh](#2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
+- [`0136d0c` · 2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#0136d0c-2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
 - [`9495c39` · 2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#9495c39-2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
 - [`948350f` · 2026-12-07 — Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan](#948350f-2026-12-07-menyeragamkan-tombol-tema-bundar-di-kapsul-kontrol-dan-memperluas-catatan-perubahan)
 - [`1e93d16` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkan dari README](#1e93d16-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkan-dari-readme)
@@ -34,7 +35,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-10: Mengeluarkan commit data otomatis dari catatan perubahan
+## 2026-12-12: Memisahkan kurs sementara dari tahun penuh
+
+Kurs sementara masuk dalam batas kendali awal. Perbandingan tahunan mensyaratkan dua belas akhir bulan berbeda.
+
+### Ringkasan perubahan
+
+- **Metode (`index.html`)** Mengecualikan simpangan baku tidak valid dari peringkat, batas dan status normal.
+- **Interpretasi (`README.id.md`)** Memberi tanggal pada perbandingan dengan dan tanpa kurs sementara.
+
+### Berkas berubah (5)
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Memberi tanggal pada perbandingan dengan dan tanpa kurs sementara.
+- `M` `README.md` — Memberi tanggal pada perbandingan dengan dan tanpa kurs sementara.
+- `M` `index.html` — Mengecualikan simpangan baku tidak valid dari peringkat, batas dan status normal.
+
+## `0136d0c` (2026-12-10): Mengeluarkan commit data otomatis dari catatan perubahan
 
 Menghapus semua entri `Update XE rates` buatan `github-actions[bot]` dari kedua catatan perubahan, sehingga riwayat hanya berisi perubahan nyata pada dashboard, skrip, dan dokumentasi. Pembuka catatan kini menyebutkan bahwa commit data ini tidak dicantumkan.
 

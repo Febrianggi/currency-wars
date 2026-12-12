@@ -8,10 +8,10 @@ Dashboard interaktif untuk memantau pergerakan rupiah (IDR) dan mata uang lainny
 
 ## Temuan utama
 
-Berdasarkan cuplikan data bulanan tersimpan di [`data/rates.json`](data/rates.json) (171 mata uang pada 67 titik akhir bulan sejak April 2021 sampai Oktober 2026; diperbarui harian lewat GitHub Actions):
+[Seri tersimpan](data/rates.json) mencakup 171 kode. Perbandingan berikut memakai periode April 2021 sampai November 2026.
 
-- **IDR berada di sisi lemah pita kendali:** Selama 67 pengamatan bulanan, rata-rata IDR tercatat **21.296,51** per 1 SDR (simpangan baku sampel **1.450,77**, batas kendali bawah **18.394,97**, batas kendali atas **24.198,05**).
-- **Enam bulan berturut-turut di luar kendali pada 2026:** IDR bertahan di atas batas kendali atas (lebih lemah dari variasi historis normal) setiap bulan sejak Mei 2026 (**24.453,90**) hingga Oktober 2026 (**24.842,63**), dengan nilai harian *live* terbaru **24.594,29** per SDR.
+- **68 akhir bulan.** Rata-rata IDR per SDR sebesar 21.345,96 (simpangan baku sampel 1.496,53). Batas bawah 18.352,89 dan batas atas 24.339,03. Lima titik melampaui batas atas pada Mei, Juli, September, Oktober dan November 2026.
+- **Dengan kurs sementara 9 Desember 2026.** Dasbor menyertakan titik ini dalam perhitungan batas kendali dan skor-z. Batas atas menjadi 24.463,95 dengan empat titik di atasnya. Ringkasan tahunan membutuhkan 12 akhir bulan berbeda yang sudah tutup (2022–2025). Seri dengan simpangan baku nol atau tidak valid tidak mendapat skor maupun peringkat.
 - **Konteks perbandingan lintas mata uang:** Standardisasi skor-z terhadap riwayat masing-masing mata uang memisahkan pergerakan umum SDR dari pelemahan khusus negara di kelompok ASEAN dan dunia. Buka dashboard langsung untuk angka harian terkini.
 
 ## Isi dashboard

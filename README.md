@@ -8,10 +8,10 @@ An interactive dashboard that tracks how the Indonesian rupiah (IDR) and other c
 
 ## Key findings
 
-Across the saved monthly snapshot in [`data/rates.json`](data/rates.json) (171 currencies across 67 month-ends from April 2021 to October 2026; updated daily by GitHub Actions):
+The [saved series](data/rates.json) covers 171 codes. The following comparison uses April 2021 through November 2026.
 
-- **IDR sits on the weak side of its control band:** Over the 67 monthly observations, IDR averages **21,296.51** per 1 SDR (sample SD **1,450.77**, lower control limit **18,394.97**, upper control limit **24,198.05**).
-- **Six consecutive out-of-control months in 2026:** IDR stayed above the upper control limit (weaker than normal historical variation) every month from May 2026 (**24,453.90**) through October 2026 (**24,842.63**), with the latest daily live reading at **24,594.29** per SDR.
+- **68 month ends.** IDR averaged 21,345.96 per SDR (sample SD 1,496.53). The lower and upper limits were 18,352.89 and 24,339.03. Five observations exceeded the upper limit in May, July, September, October and November 2026.
+- **With the live quote of 9 December 2026.** The default dashboard includes this point when calculating limits and z-scores. The upper limit rises to 24,463.95 with four exceedances. Annual summaries require 12 distinct closed months (2022–2025). A zero or invalid SD prevents scoring and ranking.
 - **Cross-currency context:** Standardizing each currency into a z-score against its own history separates broad dollar/SDR moves from country-specific weakness across ASEAN and global peers. Open the live dashboard for the most recent daily values.
 
 ## What the dashboard shows
