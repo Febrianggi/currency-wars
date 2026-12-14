@@ -91,8 +91,13 @@ Place dates in column A and currency codes in row 1 of a sheet named **Global Da
 | [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Colab XE data fetcher |
 | [`data.xlsx`](data.xlsx) | Bundled fallback Excel workbook |
 | [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Technical notes
 
 - Plain HTML, CSS, and JavaScript in one file with no build step.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 and [SheetJS](https://sheetjs.com/) 0.18.5 are inlined. Pyodide 0.26.4 is downloaded only when you click the Python scraper button.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

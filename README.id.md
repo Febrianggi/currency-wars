@@ -91,8 +91,13 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 | [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Notebook pengambilan data XE |
 | [`data.xlsx`](data.xlsx) | Workbook Excel bawaan |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
 
 ## Catatan teknis
 
 - HTML, CSS, dan JavaScript polos dalam satu berkas tanpa proses build.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 dan [SheetJS](https://sheetjs.com/) 0.18.5 sudah tertanam di halaman. Pyodide 0.26.4 baru diunduh saat tombol scraper Python diklik.
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

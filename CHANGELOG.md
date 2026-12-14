@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Separate live rates from full years and skip invalid ranks](#2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`cfe7673` (2026-12-12): Separate live rates from full years and skip invalid ranks](#cfe7673-2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
 - [`0136d0c` · 2026-12-10 — Leave automated data commits out of the changelog](#0136d0c-2026-12-10-leave-automated-data-commits-out-of-the-changelog)
 - [`9495c39` · 2026-12-08 — Readable chart dates on phones and coin cursor](#9495c39-2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
 - [`948350f` · 2026-12-07 — Standardize circular theme toggle in control pill and expand changelogs](#948350f-2026-12-07-standardize-circular-theme-toggle-in-control-pill-and-expand-changelogs)
@@ -35,7 +36,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-12: Separate live rates from full years and skip invalid ranks
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `cfe7673` (2026-12-12): Separate live rates from full years and skip invalid ranks
 
 The latest quote enters the default limits. Annual comparisons require twelve distinct month ends.
 

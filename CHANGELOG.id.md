@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Memisahkan kurs sementara dari tahun penuh](#2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`cfe7673` (2026-12-12): Memisahkan kurs sementara dari tahun penuh](#cfe7673-2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
 - [`0136d0c` · 2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#0136d0c-2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
 - [`9495c39` · 2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#9495c39-2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
 - [`948350f` · 2026-12-07 — Menyeragamkan tombol tema bundar di kapsul kontrol dan memperluas catatan perubahan](#948350f-2026-12-07-menyeragamkan-tombol-tema-bundar-di-kapsul-kontrol-dan-memperluas-catatan-perubahan)
@@ -35,7 +36,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-12: Memisahkan kurs sementara dari tahun penuh
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `cfe7673` (2026-12-12): Memisahkan kurs sementara dari tahun penuh
 
 Kurs sementara masuk dalam batas kendali awal. Perbandingan tahunan mensyaratkan dua belas akhir bulan berbeda.
 
