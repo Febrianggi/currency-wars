@@ -1,6 +1,6 @@
 # Currency Wars
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 An interactive dashboard that tracks how the Indonesian rupiah (IDR) and other currencies move against the IMF's Special Drawing Rights (SDR), and compares each currency against ASEAN and world peers using an x-bar control chart. It opens on IDR, supports switching to any currency in the dataset, and runs in the browser from a single `index.html` file.
 
@@ -67,14 +67,14 @@ To populate a fresh fork, open the **Actions** tab, select **Update XE rates**, 
 
 ## Use your own Excel workbook
 
-In **Live data and sources**, select or drop an `.xlsx` file to inspect your own rates locally in the browser (nothing is uploaded). The bundled [`data.xlsx`](data.xlsx) works out of the box. In Chrome and Edge, **Refresh from the same file** reloads updates after you save in Excel.
+In **Live data and sources**, select or drop an `.xlsx` file to inspect your own rates locally in the browser (nothing is uploaded). The bundled [`data/data.xlsx`](data/data.xlsx) works out of the box. In Chrome and Edge, **Refresh from the same file** reloads updates after you save in Excel.
 
 Place dates in column A and currency codes in row 1 of a sheet named **Global Data**. The dashboard extracts IDR and the ten ASEAN currencies from that sheet; `Data IDR`, `Data ASEAN`, `IDR VS ASEAN`, and `IDR VS Global` are optional.
 
 ## Notebooks
 
-- [`currency_control_chart.ipynb`](currency_control_chart.ipynb): reproduces the main calculations in Python (Google Colab), including z-scores, selected-currency and world control charts, and yearly two-currency comparisons.
-- [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb): downloads monthly XE rates into an Excel workbook.
+- [`notebooks/currency_control_chart.ipynb`](notebooks/currency_control_chart.ipynb): reproduces the main calculations in Python (Google Colab), including z-scores, selected-currency and world control charts, and yearly two-currency comparisons.
+- [`notebooks/fetch_xe_data.ipynb`](notebooks/fetch_xe_data.ipynb): downloads monthly XE rates into an Excel workbook.
 
 ## Repository structure
 
@@ -87,10 +87,10 @@ Place dates in column A and currency codes in row 1 of a sheet named **Global Da
 | [`scripts/embed_python.py`](scripts/embed_python.py) | Syncs `xe_scraper.py` into `index.html` |
 | [`tests/test_xe_scraper.py`](tests/test_xe_scraper.py) | Unit tests for the scraper |
 | [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) | Hourly automated update workflow |
-| [`currency_control_chart.ipynb`](currency_control_chart.ipynb) | Colab analysis notebook |
-| [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Colab XE data fetcher |
-| [`data.xlsx`](data.xlsx) | Bundled fallback Excel workbook |
-| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`notebooks/currency_control_chart.ipynb`](notebooks/currency_control_chart.ipynb) | Colab analysis notebook |
+| [`notebooks/fetch_xe_data.ipynb`](notebooks/fetch_xe_data.ipynb) | Colab XE data fetcher |
+| [`data/data.xlsx`](data/data.xlsx) | Bundled fallback Excel workbook |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Technical notes

@@ -1,7 +1,7 @@
 """Refresh data/rates.json from XE. Run by .github/workflows/update-data.yml, or by hand:
 
     python scripts/update_data.py                       # add missing month ends and refresh the live row
-    python scripts/update_data.py --init data.xlsx      # first run: build the store from the workbook
+    python scripts/update_data.py --init data/data.xlsx      # first run: build the store from the workbook
 """
 import argparse
 import json

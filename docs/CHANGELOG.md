@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`7f45961` (2026-12-14): Add MIT License](#7f45961-2026-12-14-add-mit-license)
 - [`cfe7673` (2026-12-12): Separate live rates from full years and skip invalid ranks](#cfe7673-2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
 - [`0136d0c` · 2026-12-10 — Leave automated data commits out of the changelog](#0136d0c-2026-12-10-leave-automated-data-commits-out-of-the-changelog)
 - [`9495c39` · 2026-12-08 — Readable chart dates on phones and coin cursor](#9495c39-2026-12-08-readable-chart-dates-on-phones-and-coin-cursor)
@@ -36,7 +37,32 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved documentation into `docs/`, workbook `data.xlsx` into `data/`, icon images into `assets/`, and Jupyter notebooks into `notebooks/`, updating favicon links in `index.html`, script docstrings, and READMEs.
+
+<details><summary>Changed files (14)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `apple-touch-icon.png` -> `assets/apple-touch-icon.png` — Moved from `apple-touch-icon.png` to `assets/apple-touch-icon.png`
+- `R` `favicon-32.png` -> `assets/favicon-32.png` — Moved from `favicon-32.png` to `assets/favicon-32.png`
+- `R` `favicon.svg` -> `assets/favicon.svg` — Moved from `favicon.svg` to `assets/favicon.svg`
+- `R` `data.xlsx` -> `data/data.xlsx` — Moved from `data.xlsx` to `data/data.xlsx`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `M` `index.html` — Updated asset and document paths to match the new locations
+- `R` `currency_control_chart.ipynb` -> `notebooks/currency_control_chart.ipynb` — Moved from `currency_control_chart.ipynb` to `notebooks/currency_control_chart.ipynb`
+- `R` `fetch_xe_data.ipynb` -> `notebooks/fetch_xe_data.ipynb` — Moved from `fetch_xe_data.ipynb` to `notebooks/fetch_xe_data.ipynb`
+- `M` `scripts/update_data.py` — Adjusted file path resolution for the new locations
+
+</details>
+
+---
+
+## `7f45961` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

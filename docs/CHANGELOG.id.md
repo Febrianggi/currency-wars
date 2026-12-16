@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`7f45961` (2026-12-14): Menambahkan Lisensi MIT](#7f45961-2026-12-14-menambahkan-lisensi-mit)
 - [`cfe7673` (2026-12-12): Memisahkan kurs sementara dari tahun penuh](#cfe7673-2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
 - [`0136d0c` · 2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#0136d0c-2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
 - [`9495c39` · 2026-12-08 — Tanggal grafik terbaca di ponsel dan kursor koin](#9495c39-2026-12-08-tanggal-grafik-terbaca-di-ponsel-dan-kursor-koin)
@@ -36,7 +37,32 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan dokumentasi ke `docs/`, berkas `data.xlsx` ke `data/`, ikon ke `assets/`, dan notebook Jupyter ke `notebooks/`, sekaligus memperbarui tautan ikon di `index.html`, petunjuk skrip, dan README.
+
+<details><summary>Berkas berubah (14)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `apple-touch-icon.png` -> `assets/apple-touch-icon.png` — Dipindahkan dari `apple-touch-icon.png` ke `assets/apple-touch-icon.png`
+- `R` `favicon-32.png` -> `assets/favicon-32.png` — Dipindahkan dari `favicon-32.png` ke `assets/favicon-32.png`
+- `R` `favicon.svg` -> `assets/favicon.svg` — Dipindahkan dari `favicon.svg` ke `assets/favicon.svg`
+- `R` `data.xlsx` -> `data/data.xlsx` — Dipindahkan dari `data.xlsx` ke `data/data.xlsx`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `M` `index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+- `R` `currency_control_chart.ipynb` -> `notebooks/currency_control_chart.ipynb` — Dipindahkan dari `currency_control_chart.ipynb` ke `notebooks/currency_control_chart.ipynb`
+- `R` `fetch_xe_data.ipynb` -> `notebooks/fetch_xe_data.ipynb` — Dipindahkan dari `fetch_xe_data.ipynb` ke `notebooks/fetch_xe_data.ipynb`
+- `M` `scripts/update_data.py` — Menyesuaikan jalur pembacaan berkas terhadap lokasi baru
+
+</details>
+
+---
+
+## `7f45961` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

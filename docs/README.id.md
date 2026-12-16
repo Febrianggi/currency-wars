@@ -1,6 +1,6 @@
 # Currency Wars
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Dashboard interaktif untuk memantau pergerakan rupiah (IDR) dan mata uang lainnya terhadap *Special Drawing Rights* (SDR) dari IMF, serta membandingkan posisinya dengan mata uang ASEAN dan dunia memakai peta kendali x-bar. Dashboard dibuka dengan IDR sebagai pilihan awal, mendukung pergantian ke mata uang mana pun di dataset, dan berjalan di browser dari satu file `index.html`.
 
@@ -8,7 +8,7 @@ Dashboard interaktif untuk memantau pergerakan rupiah (IDR) dan mata uang lainny
 
 ## Temuan utama
 
-[Seri tersimpan](data/rates.json) mencakup 171 kode. Perbandingan berikut memakai periode April 2021 sampai November 2026.
+[Seri tersimpan](../data/rates.json) mencakup 171 kode. Perbandingan berikut memakai periode April 2021 sampai November 2026.
 
 - **68 akhir bulan.** Rata-rata IDR per SDR sebesar 21.345,96 (simpangan baku sampel 1.496,53). Batas bawah 18.352,89 dan batas atas 24.339,03. Lima titik melampaui batas atas pada Mei, Juli, September, Oktober dan November 2026.
 - **Dengan kurs sementara 9 Desember 2026.** Dasbor menyertakan titik ini dalam perhitungan batas kendali dan skor-z. Batas atas menjadi 24.463,95 dengan empat titik di atasnya. Ringkasan tahunan membutuhkan 12 akhir bulan berbeda yang sudah tutup (2022–2025). Seri dengan simpangan baku nol atau tidak valid tidak mendapat skor maupun peringkat.
@@ -43,7 +43,7 @@ python -m http.server 8000
 
 Lalu buka http://localhost:8000 di browser. Hentikan server dengan `Ctrl+C`.
 
-Jika kamu mengubah [`scripts/xe_scraper.py`](scripts/xe_scraper.py), perbarui salinan yang tertanam di halaman lalu jalankan uji unit dari folder utama repositori:
+Jika kamu mengubah [`scripts/xe_scraper.py`](../scripts/xe_scraper.py), perbarui salinan yang tertanam di halaman lalu jalankan uji unit dari folder utama repositori:
 
 ```bash
 python scripts/embed_python.py
@@ -58,8 +58,8 @@ Kurs berasal dari [tabel kurs XE](https://www.xe.com/currencytables/?from=XDR) d
 XE -> scripts/update_data.py (GitHub Actions, tiap jam) -> data/rates.json -> index.html
 ```
 
-- [`scripts/xe_scraper.py`](scripts/xe_scraper.py) membaca tabel XE hanya dengan pustaka standar Python.
-- [`scripts/update_data.py`](scripts/update_data.py) mengisi akhir bulan yang belum tersedia dan menambahkan tabel harian terbaru ke [`data/rates.json`](data/rates.json). Workflow [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) berjalan tiap jam dan hanya menyimpan commit saat XE menerbitkan data baru (umumnya sekali sehari).
+- [`scripts/xe_scraper.py`](../scripts/xe_scraper.py) membaca tabel XE hanya dengan pustaka standar Python.
+- [`scripts/update_data.py`](../scripts/update_data.py) mengisi akhir bulan yang belum tersedia dan menambahkan tabel harian terbaru ke [`data/rates.json`](../data/rates.json). Workflow [`.github/workflows/update-data.yml`](../.github/workflows/update-data.yml) berjalan tiap jam dan hanya menyimpan commit saat XE menerbitkan data baru (umumnya sekali sehari).
 - `index.html` membaca `data/rates.json` saat dibuka dan menyegarkannya tiap 30 menit selama tab terbuka. Kurs harian terbaru tampil sebagai satu titik **live** setelah akhir bulan terakhir hingga bulan berjalan selesai.
 - **Run the Python scraper here** (di bagian **Live data and sources**) memuat Pyodide untuk menjalankan scraper di browser. Karena XE tidak mengirim header CORS untuk permintaan langsung dari browser, browser biasanya memblokir permintaan, menampilkan alasannya, dan tetap memakai data dari `data/rates.json`.
 
@@ -67,31 +67,31 @@ Untuk mengisi data di salinan fork baru, buka tab **Actions**, pilih **Update XE
 
 ## Pakai workbook Excel sendiri
 
-Di bagian **Live data and sources**, pilih atau seret file `.xlsx` untuk melihat data kurs sendiri secara lokal di browser (tidak ada file yang diunggah). Workbook bawaan [`data.xlsx`](data.xlsx) bisa langsung dipakai. Di Chrome dan Edge, klik **Refresh from the same file** untuk memuat ulang perubahan setelah disimpan di Excel.
+Di bagian **Live data and sources**, pilih atau seret file `.xlsx` untuk melihat data kurs sendiri secara lokal di browser (tidak ada file yang diunggah). Workbook bawaan [`data/data.xlsx`](../data/data.xlsx) bisa langsung dipakai. Di Chrome dan Edge, klik **Refresh from the same file** untuk memuat ulang perubahan setelah disimpan di Excel.
 
 Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **Global Data**. Dashboard mengambil seri IDR dan sepuluh mata uang ASEAN dari lembar tersebut; `Data IDR`, `Data ASEAN`, `IDR VS ASEAN`, dan `IDR VS Global` bersifat opsional.
 
 ## Notebook
 
-- [`currency_control_chart.ipynb`](currency_control_chart.ipynb): mengulang perhitungan utama di Python (Google Colab), termasuk skor-z, peta kendali mata uang pilihan dan dunia, serta perbandingan tahunan dua mata uang.
-- [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb): mengunduh kurs bulanan dari XE ke dalam workbook Excel.
+- [`notebooks/currency_control_chart.ipynb`](../notebooks/currency_control_chart.ipynb): mengulang perhitungan utama di Python (Google Colab), termasuk skor-z, peta kendali mata uang pilihan dan dunia, serta perbandingan tahunan dua mata uang.
+- [`notebooks/fetch_xe_data.ipynb`](../notebooks/fetch_xe_data.ipynb): mengunduh kurs bulanan dari XE ke dalam workbook Excel.
 
 ## Struktur repositori
 
 | File | Isi |
 |---|---|
-| [`index.html`](index.html) | Dashboard satu halaman mandiri |
-| [`data/rates.json`](data/rates.json) | Riwayat bulanan dan nilai harian terbaru dari GitHub Actions |
-| [`scripts/xe_scraper.py`](scripts/xe_scraper.py) | Pembaca tabel XE (juga disalin ke dalam `index.html`) |
-| [`scripts/update_data.py`](scripts/update_data.py) | Pembaru `data/rates.json` |
-| [`scripts/embed_python.py`](scripts/embed_python.py) | Penyalin `xe_scraper.py` ke `index.html` |
-| [`tests/test_xe_scraper.py`](tests/test_xe_scraper.py) | Uji unit scraper |
-| [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) | Workflow pembaruan otomatis tiap jam |
-| [`currency_control_chart.ipynb`](currency_control_chart.ipynb) | Notebook analisis Colab |
-| [`fetch_xe_data.ipynb`](fetch_xe_data.ipynb) | Notebook pengambilan data XE |
-| [`data.xlsx`](data.xlsx) | Workbook Excel bawaan |
-| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
-| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
+| [`index.html`](../index.html) | Dashboard satu halaman mandiri |
+| [`data/rates.json`](../data/rates.json) | Riwayat bulanan dan nilai harian terbaru dari GitHub Actions |
+| [`scripts/xe_scraper.py`](../scripts/xe_scraper.py) | Pembaca tabel XE (juga disalin ke dalam `index.html`) |
+| [`scripts/update_data.py`](../scripts/update_data.py) | Pembaru `data/rates.json` |
+| [`scripts/embed_python.py`](../scripts/embed_python.py) | Penyalin `xe_scraper.py` ke `index.html` |
+| [`tests/test_xe_scraper.py`](../tests/test_xe_scraper.py) | Uji unit scraper |
+| [`.github/workflows/update-data.yml`](../.github/workflows/update-data.yml) | Workflow pembaruan otomatis tiap jam |
+| [`notebooks/currency_control_chart.ipynb`](../notebooks/currency_control_chart.ipynb) | Notebook analisis Colab |
+| [`notebooks/fetch_xe_data.ipynb`](../notebooks/fetch_xe_data.ipynb) | Notebook pengambilan data XE |
+| [`data/data.xlsx`](../data/data.xlsx) | Workbook Excel bawaan |
+| [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
 ## Catatan teknis
 
@@ -100,4 +100,4 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
