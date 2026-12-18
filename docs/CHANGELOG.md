@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Load Excel support on demand and reuse cached rates](#2026-12-18-load-excel-support-on-demand-and-reuse-cached-rates)
+- [`f2020ee` (2026-12-16): Manage files location](#f2020ee-2026-12-16-manage-files-location)
 - [`7f45961` (2026-12-14): Add MIT License](#7f45961-2026-12-14-add-mit-license)
 - [`cfe7673` (2026-12-12): Separate live rates from full years and skip invalid ranks](#cfe7673-2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
 - [`0136d0c` · 2026-12-10 — Leave automated data commits out of the changelog](#0136d0c-2026-12-10-leave-automated-data-commits-out-of-the-changelog)
@@ -37,7 +38,26 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Load Excel support on demand and reuse cached rates
+
+The web page loads SheetJS only for imports. A standalone copy still contains the Excel reader.
+
+### What changed
+
+- **`index.html`** Use stable rate URLs, skip hidden-tab polling and handle serial dates before import.
+
+### Changed files (8)
+
+- `M` `README.md` — Explain web and standalone Excel support.
+- `M` `docs/README.id.md` — Explain web and standalone Excel support.
+- `M` `index.html` — Use stable rate URLs, skip hidden-tab polling and handle serial dates before import.
+- `A` `offline.html` — Bundle the Excel reader with the standalone page.
+- `M` `scripts/embed_python.py` — Regenerate the standalone page after syncing Python.
+- `A` `vendor/xlsx-0.18.5.min.js` — Move the existing SheetJS distribution here unchanged.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+## `f2020ee` (2026-12-16): Manage files location
 
 Moved documentation into `docs/`, workbook `data.xlsx` into `data/`, icon images into `assets/`, and Jupyter notebooks into `notebooks/`, updating favicon links in `index.html`, script docstrings, and READMEs.
 

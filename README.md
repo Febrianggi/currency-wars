@@ -2,7 +2,7 @@
 
 **English** · [Bahasa Indonesia](docs/README.id.md)
 
-An interactive dashboard that tracks how the Indonesian rupiah (IDR) and other currencies move against the IMF's Special Drawing Rights (SDR), and compares each currency against ASEAN and world peers using an x-bar control chart. It opens on IDR, supports switching to any currency in the dataset, and runs in the browser from a single `index.html` file.
+An interactive dashboard that tracks how the Indonesian rupiah (IDR) and other currencies move against the IMF's Special Drawing Rights (SDR), and compares each currency against ASEAN and world peers using an x-bar control chart. It opens on IDR, supports switching to any currency in the dataset, and loads the Excel reader only when you import a workbook. Download [offline.html](offline.html) for a standalone copy with the reader embedded. Live rates and browser Python need a connection.
 
 - **Live dashboard:** https://febrianggi.github.io/currency-wars/
 
@@ -60,7 +60,7 @@ XE -> scripts/update_data.py (GitHub Actions, hourly) -> data/rates.json -> inde
 
 - [`scripts/xe_scraper.py`](scripts/xe_scraper.py) parses an XE table using only the Python standard library.
 - [`scripts/update_data.py`](scripts/update_data.py) fills any missing month-ends and appends the latest daily table to [`data/rates.json`](data/rates.json). The workflow [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) runs hourly and commits only when XE publishes new data (typically once per day).
-- `index.html` loads `data/rates.json` on startup and refreshes every 30 minutes while open. The newest daily reading appears as one extra **live** point after the latest month-end until the month closes.
+- `index.html` loads `data/rates.json` on startup and refreshes every 30 minutes while visible. The newest daily reading appears as one extra **live** point after the latest month-end until the month closes.
 - **Run the Python scraper here** (in **Live data and sources**) loads Pyodide to run the embedded Python scraper in the browser. Because XE does not send CORS headers for direct browser fetches, the browser normally blocks the request, explains why, and keeps the data from `data/rates.json`.
 
 To populate a fresh fork, open the **Actions** tab, select **Update XE rates**, and click **Run workflow**. Check XE's terms of use before scraping at scale; if an automated run fails, the dashboard keeps its previous dataset.
@@ -80,7 +80,7 @@ Place dates in column A and currency codes in row 1 of a sheet named **Global Da
 
 | Path | Contents |
 |---|---|
-| [`index.html`](index.html) | Self-contained dashboard |
+| [`index.html`](index.html) | Web dashboard with on-demand Excel import |
 | [`data/rates.json`](data/rates.json) | Monthly history and latest daily reading updated by GitHub Actions |
 | [`scripts/xe_scraper.py`](scripts/xe_scraper.py) | XE table parser (also embedded in `index.html`) |
 | [`scripts/update_data.py`](scripts/update_data.py) | Updates `data/rates.json` |
@@ -95,7 +95,7 @@ Place dates in column A and currency codes in row 1 of a sheet named **Global Da
 
 ## Technical notes
 
-- Plain HTML, CSS, and JavaScript in one file with no build step.
+- Plain HTML, CSS, and JavaScript with no build step for the web page. Run `python scripts/embed_python.py` after dashboard changes to refresh the standalone copy.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 and [SheetJS](https://sheetjs.com/) 0.18.5 are inlined. Pyodide 0.26.4 is downloaded only when you click the Python scraper button.
 
 ## License

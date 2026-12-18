@@ -2,7 +2,7 @@
 
 [English](../README.md) · **Bahasa Indonesia**
 
-Dashboard interaktif untuk memantau pergerakan rupiah (IDR) dan mata uang lainnya terhadap *Special Drawing Rights* (SDR) dari IMF, serta membandingkan posisinya dengan mata uang ASEAN dan dunia memakai peta kendali x-bar. Dashboard dibuka dengan IDR sebagai pilihan awal, mendukung pergantian ke mata uang mana pun di dataset, dan berjalan di browser dari satu file `index.html`.
+Dashboard interaktif untuk memantau pergerakan rupiah (IDR) dan mata uang lainnya terhadap *Special Drawing Rights* (SDR) dari IMF, serta membandingkan posisinya dengan mata uang ASEAN dan dunia memakai peta kendali x-bar. Dashboard dibuka dengan IDR sebagai pilihan awal, mendukung pergantian ke mata uang mana pun di dataset, dan memuat pembaca Excel saat kamu mengimpor berkas. Unduh [offline.html](../offline.html) untuk salinan mandiri dengan pembaca Excel tertanam. Kurs terkini dan Python di browser memerlukan koneksi.
 
 - **Dashboard langsung:** https://febrianggi.github.io/currency-wars/
 
@@ -60,7 +60,7 @@ XE -> scripts/update_data.py (GitHub Actions, tiap jam) -> data/rates.json -> in
 
 - [`scripts/xe_scraper.py`](../scripts/xe_scraper.py) membaca tabel XE hanya dengan pustaka standar Python.
 - [`scripts/update_data.py`](../scripts/update_data.py) mengisi akhir bulan yang belum tersedia dan menambahkan tabel harian terbaru ke [`data/rates.json`](../data/rates.json). Workflow [`.github/workflows/update-data.yml`](../.github/workflows/update-data.yml) berjalan tiap jam dan hanya menyimpan commit saat XE menerbitkan data baru (umumnya sekali sehari).
-- `index.html` membaca `data/rates.json` saat dibuka dan menyegarkannya tiap 30 menit selama tab terbuka. Kurs harian terbaru tampil sebagai satu titik **live** setelah akhir bulan terakhir hingga bulan berjalan selesai.
+- `index.html` membaca `data/rates.json` saat dibuka dan menyegarkannya tiap 30 menit saat tab terlihat. Kurs harian terbaru tampil sebagai satu titik **live** setelah akhir bulan terakhir hingga bulan berjalan selesai.
 - **Run the Python scraper here** (di bagian **Live data and sources**) memuat Pyodide untuk menjalankan scraper di browser. Karena XE tidak mengirim header CORS untuk permintaan langsung dari browser, browser biasanya memblokir permintaan, menampilkan alasannya, dan tetap memakai data dari `data/rates.json`.
 
 Untuk mengisi data di salinan fork baru, buka tab **Actions**, pilih **Update XE rates**, lalu klik **Run workflow**. Cek ketentuan penggunaan XE sebelum pengambilan data berskala besar; bila pembaruan gagal, dashboard tetap menampilkan dataset sebelumnya.
@@ -80,7 +80,7 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 
 | File | Isi |
 |---|---|
-| [`index.html`](../index.html) | Dashboard satu halaman mandiri |
+| [`index.html`](../index.html) | Dashboard web dengan pembaca Excel sesuai kebutuhan |
 | [`data/rates.json`](../data/rates.json) | Riwayat bulanan dan nilai harian terbaru dari GitHub Actions |
 | [`scripts/xe_scraper.py`](../scripts/xe_scraper.py) | Pembaca tabel XE (juga disalin ke dalam `index.html`) |
 | [`scripts/update_data.py`](../scripts/update_data.py) | Pembaru `data/rates.json` |
@@ -95,7 +95,7 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 
 ## Catatan teknis
 
-- HTML, CSS, dan JavaScript polos dalam satu berkas tanpa proses build.
+- HTML, CSS, dan JavaScript polos tanpa proses build untuk halaman web. Jalankan `python scripts/embed_python.py` setelah mengubah dashboard untuk memperbarui salinan mandiri.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 dan [SheetJS](https://sheetjs.com/) 0.18.5 sudah tertanam di halaman. Pyodide 0.26.4 baru diunduh saat tombol scraper Python diklik.
 
 ## Lisensi

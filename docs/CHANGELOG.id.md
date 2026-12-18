@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs](#2026-12-18-muat-pembaca-excel-sesuai-kebutuhan-dan-gunakan-cache-kurs)
+- [`f2020ee` (2026-12-16): Merapikan lokasi berkas](#f2020ee-2026-12-16-merapikan-lokasi-berkas)
 - [`7f45961` (2026-12-14): Menambahkan Lisensi MIT](#7f45961-2026-12-14-menambahkan-lisensi-mit)
 - [`cfe7673` (2026-12-12): Memisahkan kurs sementara dari tahun penuh](#cfe7673-2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
 - [`0136d0c` · 2026-12-10 — Mengeluarkan commit data otomatis dari catatan perubahan](#0136d0c-2026-12-10-mengeluarkan-commit-data-otomatis-dari-catatan-perubahan)
@@ -37,7 +38,26 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs
+
+Halaman web hanya memuat SheetJS saat impor. Salinan mandiri tetap menyertakan pembaca Excel.
+
+### Ringkasan perubahan
+
+- **`index.html`** Gunakan URL kurs tetap, jeda pembaruan pada tab tersembunyi, dan baca tanggal serial sebelum impor.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — Jelaskan dukungan Excel pada versi web dan mandiri.
+- `M` `docs/README.id.md` — Jelaskan dukungan Excel pada versi web dan mandiri.
+- `M` `index.html` — Gunakan URL kurs tetap, jeda pembaruan pada tab tersembunyi, dan baca tanggal serial sebelum impor.
+- `A` `offline.html` — Gabungkan pembaca Excel dengan halaman mandiri.
+- `M` `scripts/embed_python.py` — Bangun kembali halaman mandiri setelah sinkronisasi Python.
+- `A` `vendor/xlsx-0.18.5.min.js` — Pindahkan distribusi SheetJS yang sudah ada tanpa perubahan.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `f2020ee` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan dokumentasi ke `docs/`, berkas `data.xlsx` ke `data/`, ikon ke `assets/`, dan notebook Jupyter ke `notebooks/`, sekaligus memperbarui tautan ikon di `index.html`, petunjuk skrip, dan README.
 
