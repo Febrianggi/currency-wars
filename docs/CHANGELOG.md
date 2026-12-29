@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Load Excel support on demand and reuse cached rates](#2026-12-18-load-excel-support-on-demand-and-reuse-cached-rates)
+- [2026-12-29: Update charts in place and redraw only what a control affects](#2026-12-29-update-charts-in-place-and-redraw-only-what-a-control-affects)
+- [`05c9f8d` (2026-12-18): Load Excel support on demand and reuse cached rates](#05c9f8d-2026-12-18-load-excel-support-on-demand-and-reuse-cached-rates)
 - [`f2020ee` (2026-12-16): Manage files location](#f2020ee-2026-12-16-manage-files-location)
 - [`7f45961` (2026-12-14): Add MIT License](#7f45961-2026-12-14-add-mit-license)
 - [`cfe7673` (2026-12-12): Separate live rates from full years and skip invalid ranks](#cfe7673-2026-12-12-separate-live-rates-from-full-years-and-skip-invalid-ranks)
@@ -38,7 +39,25 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-18: Load Excel support on demand and reuse cached rates
+## 2026-12-29: Update charts in place and redraw only what a control affects
+
+Changing the compared currency, the period or the currency filter redrew every section and rebuilt all five charts.
+
+### What changed
+
+- **Controls (`index.html`):** these three controls now leave the main currency and its own control chart alone. The currency filter redraws only the world comparison, and the data table when it lists all currencies.
+- **Charts (`index.html`):** an existing chart gets new data instead of being removed and created again, including when the live rates replace the built-in copy.
+
+### Changed files (4)
+
+- `M` `index.html` — split the redraw and reuse charts
+- `M` `offline.html` — rebuilt with `scripts/embed_python.py`
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `05c9f8d` (2026-12-18): Load Excel support on demand and reuse cached rates
 
 The web page loads SheetJS only for imports. A standalone copy still contains the Excel reader.
 

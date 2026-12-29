@@ -558,7 +558,7 @@ const nm=c=>NAMES[c]||c;
 const mm=d=>mon(d)+(M&&d===M.liveD?' (live)':'');
 const dmy=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const charts={};
-function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart($('#'+id),cfg);return charts[id]}
+function mk(id,cfg){const c=charts[id];if(!c)return charts[id]=new Chart($('#'+id),cfg);c.data=cfg.data;c.options=cfg.options;c.update();return c}
 const baseOpt=(x,y)=>({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:14}},scales:{x:{title:{display:!!x,text:x},ticks:{maxRotation:0,autoSkip:true,autoSkipPadding:18,maxTicksLimit:innerWidth<560?4:8,padding:8},grid:{display:false},border:{color:css('--line')}},y:{title:{display:!!y,text:y},ticks:{padding:8},grid:{color:css('--line')},border:{display:false}}}});
 const limitDs=(n,u,l)=>[{label:'UCL',data:Array(n).fill(u),borderColor:css('--bad'),borderDash:[7,5],borderWidth:1.6,pointRadius:0,pointHoverRadius:0,order:5},{label:'LCL',data:Array(n).fill(l),borderColor:css('--bad'),borderDash:[7,5],borderWidth:1.6,pointRadius:0,pointHoverRadius:0,order:5}];
 const clDs=(n,c)=>({label:'Center line',data:Array(n).fill(c),borderColor:css('--cl'),borderWidth:1.6,pointRadius:0,pointHoverRadius:0,order:6});
@@ -737,12 +737,14 @@ function renderStatus(){
   const fb=$('#fab');if(fb){fb.className='fab st '+own;fb.innerHTML='<i></i><b>'+esc(c)+'</b>'+ownTxt+'<em>Change</em>';fb.setAttribute('aria-label',c+' '+ownTxt+'. Go to the currency picker')}
   if(el.dataset.k!==key){el.innerHTML=html;if(el.dataset.k)$$('.st',el).forEach(x=>x.classList.add('flash'));el.dataset.k=key}}
 function renderAll(){if(!M)return;setTimeout(()=>$$('.kp').forEach(e=>e.style.setProperty('--n',e.children.length)),0);renderHero();renderStatus();fillRange();drawCC();renderWorld();renderAsean();renderExplore();renderData();renderSource();let n=0;$$('main section').forEach(sec=>{if(sec.hidden)return;n++;const e=$('.n',sec);if(e)e.textContent=String(n).padStart(2,'0')})}
+/* the compared currency, the period and the currency filter never touch the own control chart */
+function renderComparison(){renderStatus();renderWorld();renderAsean();renderExplore();renderData()}
 function sync(){
   const opts=M.W.Latest.slice().sort((a,b)=>a.code.localeCompare(b.code));
   [['#selC','country'],['#selV','vs']].forEach(([id,k])=>{const sc=$(id);sc.replaceChildren();opts.forEach(r=>sc.appendChild(new Option(r.code+' · '+r.name,r.code)));if(!M.wRaw[st[k]])st[k]='IDR';sc.value=st[k]});
   if(!M.periods.includes(st.period))st.period='Latest';
   $('#perSeg').innerHTML=M.periods.map(p=>'<button type="button" data-p="'+p+'" class="'+(p===st.period?'on':'')+'">'+(p==='Latest'?'Latest month':p)+'</button>').join('');
-  $$('#perSeg button').forEach(b=>b.onclick=()=>{st.period=b.dataset.p;sync();renderAll()});
+  $$('#perSeg button').forEach(b=>b.onclick=()=>{st.period=b.dataset.p;sync();renderComparison()});
   $('#chkCur').checked=st.onlyCur}
 function resetView(){Object.assign(st,{country:'IDR',vs:'IDR',period:'Latest',onlyCur:true,ccFrom:0,ccTo:M.idr.length-1,recalc:false,order:'z',dFrom:'',dTo:'',dQ:'',dSt:''});sync();renderAll()}
 function setModel(model,src,sheets){M=model;SRC=src;SHEETS=sheets;st.ccFrom=0;st.ccTo=M.idr.length-1;if(!M.wRaw[st.country])st.country='IDR';$('#loadErr').innerHTML='';sync();renderAll()}
@@ -842,8 +844,8 @@ async function runPython(){
 /* ---------- wire up ---------- */
 $('#themeBtn').onclick=()=>{const b=$('#themeBtn');setTheme(!root.classList.contains('dark'));b.classList.remove('is-animating');void b.offsetWidth;b.classList.add('is-animating')};
 $('#selC').onchange=e=>{st.country=e.target.value;renderAll()};
-$('#selV').onchange=e=>{st.vs=e.target.value;renderAll()};
-$('#chkCur').onchange=e=>{st.onlyCur=e.target.checked;renderAll()};
+$('#selV').onchange=e=>{st.vs=e.target.value;renderComparison()};
+$('#chkCur').onchange=e=>{st.onlyCur=e.target.checked;renderWorld();if(st.dTab==='world')renderData()};
 $('#btnReset').onclick=resetView;
 $('#ccFrom').onchange=e=>{st.ccFrom=+e.target.value;if(st.ccFrom>st.ccTo)st.ccTo=st.ccFrom;fillRange();drawCC()};
 $('#ccTo').onchange=e=>{st.ccTo=+e.target.value;if(st.ccTo<st.ccFrom)st.ccFrom=st.ccTo;fillRange();drawCC()};
@@ -873,7 +875,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>document.bod
 const goTop=()=>{$('#toolbar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('#selC').focus({preventScroll:true}),350)};
 const sheet=$('#sheet');
 function sheetPer(){$('#sheetPer').innerHTML=M.periods.map(p=>'<button type="button" data-p="'+p+'" aria-pressed="'+(p===st.period)+'" class="'+(p===st.period?'on':'')+'">'+(p==='Latest'?'Latest month':p)+'</button>').join('');
-  $$('#sheetPer button').forEach(b=>b.onclick=()=>{st.period=b.dataset.p;sync();renderAll();sheetPer()})}
+  $$('#sheetPer button').forEach(b=>b.onclick=()=>{st.period=b.dataset.p;sync();renderComparison();sheetPer()})}
 function sheetList(){const q=$('#sheetQ').value.trim().toLowerCase(),opts=[...$('#selC').options].filter(o=>!q||o.text.toLowerCase().includes(q));
   $('#sheetList').innerHTML=opts.length?opts.map(o=>{const i=o.text.indexOf(' · '),on=o.value===st.country;return '<li><button type="button" role="option" aria-selected="'+on+'" data-c="'+esc(o.value)+'" class="'+(on?'on':'')+'"><b>'+esc(o.value)+'</b><span>'+esc(i>0?o.text.slice(i+3):o.text)+'</span></button></li>'}).join(''):'<li class="sh-none">No currency matches "'+esc(q)+'".</li>';
   $$('#sheetList button').forEach(b=>b.onclick=()=>{st.country=b.dataset.c;$('#selC').value=st.country;renderAll();sheet.close()})}

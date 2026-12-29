@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-18: Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs](#2026-12-18-muat-pembaca-excel-sesuai-kebutuhan-dan-gunakan-cache-kurs)
+- [2026-12-29: Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja](#2026-12-29-perbarui-grafik-di-tempat-dan-gambar-ulang-yang-terpengaruh-saja)
+- [`05c9f8d` (2026-12-18): Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs](#05c9f8d-2026-12-18-muat-pembaca-excel-sesuai-kebutuhan-dan-gunakan-cache-kurs)
 - [`f2020ee` (2026-12-16): Merapikan lokasi berkas](#f2020ee-2026-12-16-merapikan-lokasi-berkas)
 - [`7f45961` (2026-12-14): Menambahkan Lisensi MIT](#7f45961-2026-12-14-menambahkan-lisensi-mit)
 - [`cfe7673` (2026-12-12): Memisahkan kurs sementara dari tahun penuh](#cfe7673-2026-12-12-memisahkan-kurs-sementara-dari-tahun-penuh)
@@ -38,7 +39,25 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-18: Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs
+## 2026-12-29: Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja
+
+Mengubah mata uang pembanding, periode, atau saringan mata uang menggambar ulang semua bagian dan membuat ulang kelima grafik.
+
+### Ringkasan perubahan
+
+- **Kontrol (`index.html`):** ketiga kontrol ini tidak lagi menyentuh mata uang utama dan control chart-nya. Saringan mata uang hanya menggambar ulang perbandingan dunia, dan tabel data kalau sedang memuat semua mata uang.
+- **Grafik (`index.html`):** grafik yang sudah ada menerima data baru tanpa dihapus dan dibuat lagi, termasuk saat kurs live menggantikan salinan bawaan.
+
+### Berkas berubah (4)
+
+- `M` `index.html` — memisahkan penggambaran ulang dan memakai ulang grafik
+- `M` `offline.html` — dibuat ulang dengan `scripts/embed_python.py`
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
+
+---
+
+## `05c9f8d` (2026-12-18): Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs
 
 Halaman web hanya memuat SheetJS saat impor. Salinan mandiri tetap menyertakan pembaca Excel.
 
