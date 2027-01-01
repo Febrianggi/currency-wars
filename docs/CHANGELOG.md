@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-29: Update charts in place and redraw only what a control affects](#2026-12-29-update-charts-in-place-and-redraw-only-what-a-control-affects)
+- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [`f063b61` (2026-12-29): Update charts in place and redraw only what a control affects](#f063b61-2026-12-29-update-charts-in-place-and-redraw-only-what-a-control-affects)
 - [`05c9f8d` (2026-12-18): Load Excel support on demand and reuse cached rates](#05c9f8d-2026-12-18-load-excel-support-on-demand-and-reuse-cached-rates)
 - [`f2020ee` (2026-12-16): Manage files location](#f2020ee-2026-12-16-manage-files-location)
 - [`7f45961` (2026-12-14): Add MIT License](#7f45961-2026-12-14-add-mit-license)
@@ -39,7 +40,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2026-12-29: Update charts in place and redraw only what a control affects
+## 2027-01-01: Check the site before it is published
+
+GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/pages.yml`):** publishing waits for the checks. Pull requests are checked and not published.
+- **New rates (`.github/workflows/update-data.yml`):** the hourly update starts the same check and deploy after it commits new rates.
+
+### Changed files (7)
+
+- `A` `.github/workflows/pages.yml` — run the checks, then publish
+- `M` `.github/workflows/update-data.yml` — start the check and deploy after new rates are committed
+- `M` `README.md` — list the site check
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — list the site check
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+---
+
+## `f063b61` (2026-12-29): Update charts in place and redraw only what a control affects
 
 Changing the compared currency, the period or the currency filter redrew every section and rebuilt all five charts.
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-29: Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja](#2026-12-29-perbarui-grafik-di-tempat-dan-gambar-ulang-yang-terpengaruh-saja)
+- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [`f063b61` (2026-12-29): Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja](#f063b61-2026-12-29-perbarui-grafik-di-tempat-dan-gambar-ulang-yang-terpengaruh-saja)
 - [`05c9f8d` (2026-12-18): Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs](#05c9f8d-2026-12-18-muat-pembaca-excel-sesuai-kebutuhan-dan-gunakan-cache-kurs)
 - [`f2020ee` (2026-12-16): Merapikan lokasi berkas](#f2020ee-2026-12-16-merapikan-lokasi-berkas)
 - [`7f45961` (2026-12-14): Menambahkan Lisensi MIT](#7f45961-2026-12-14-menambahkan-lisensi-mit)
@@ -39,7 +40,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2026-12-29: Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja
+## 2027-01-01: Periksa situs sebelum diterbitkan
+
+GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/pages.yml`):** penerbitan menunggu pemeriksaan. Pull request diperiksa dan tidak diterbitkan.
+- **Kurs baru (`.github/workflows/update-data.yml`):** pembaruan per jam memulai pemeriksaan dan deploy yang sama setelah menyimpan kurs baru.
+
+### Berkas berubah (7)
+
+- `A` `.github/workflows/pages.yml` — menjalankan pemeriksaan, lalu menerbitkan situs
+- `M` `.github/workflows/update-data.yml` — memulai pemeriksaan dan deploy setelah kurs baru masuk
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `f063b61` (2026-12-29): Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja
 
 Mengubah mata uang pembanding, periode, atau saringan mata uang menggambar ulang semua bagian dan membuat ulang kelima grafik.
 

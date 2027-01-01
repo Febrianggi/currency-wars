@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the deploy below
 
 concurrency:
   group: update-rates
@@ -23,6 +24,8 @@ jobs:
       - name: Fetch new rates from XE
         run: python scripts/update_data.py
       - name: Commit when the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain data/rates.json)" ]; then
             git config user.name "github-actions[bot]"
@@ -30,4 +33,5 @@ jobs:
             git add data/rates.json
             git commit -m "Update XE rates"
             git push
+            gh workflow run pages.yml   # a push made by this bot starts no other workflow by itself
           fi

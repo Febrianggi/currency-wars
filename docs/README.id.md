@@ -90,6 +90,7 @@ Letakkan tanggal di kolom A dan kode mata uang di baris 1 pada lembar bernama **
 | [`notebooks/currency_control_chart.ipynb`](../notebooks/currency_control_chart.ipynb) | Notebook analisis Colab |
 | [`notebooks/fetch_xe_data.ipynb`](../notebooks/fetch_xe_data.ipynb) | Notebook pengambilan data XE |
 | [`data/data.xlsx`](../data/data.xlsx) | Workbook Excel bawaan |
+| [`tests/check_site.py`](../tests/check_site.py) | Membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy |
 | [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 | [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
