@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [2027-01-02: Hide the grey scrollbar](#2027-01-02-hide-the-grey-scrollbar)
+- [`7594348` (2027-01-01): Check the site before it is published](#7594348-2027-01-01-check-the-site-before-it-is-published)
 - [`f063b61` (2026-12-29): Update charts in place and redraw only what a control affects](#f063b61-2026-12-29-update-charts-in-place-and-redraw-only-what-a-control-affects)
 - [`05c9f8d` (2026-12-18): Load Excel support on demand and reuse cached rates](#05c9f8d-2026-12-18-load-excel-support-on-demand-and-reuse-cached-rates)
 - [`f2020ee` (2026-12-16): Manage files location](#f2020ee-2026-12-16-manage-files-location)
@@ -40,7 +41,23 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`7dfb676` · 2026-11-06 — Remove initial README.md draft](#7dfb676-2026-11-06-remove-initial-readmemd-draft)
 - [`ec05432` · 2026-11-06 — Create initial README.md](#ec05432-2026-11-06-create-initial-readmemd)
 
-## 2027-01-01: Check the site before it is published
+## 2027-01-02: Hide the grey scrollbar
+
+The grey scrollbar at the right edge of the page is gone. Pages still scroll with the mouse wheel, touch and the keyboard.
+
+### What changed
+
+- **Page and panels (`index.html`):** the scrollbar of the page and of every panel that scrolls up and down is hidden.
+- **Wide tables (`index.html`):** areas that scroll sideways keep a thin bar without arrows, so a mouse user can see that there is more.
+
+### Changed files (4)
+
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `index.html` — hides the scrollbars
+- `M` `offline.html` — hides the scrollbars
+
+## `7594348` (2027-01-01): Check the site before it is published
 
 GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
 

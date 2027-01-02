@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [2027-01-02: Sembunyikan scrollbar abu-abu](#2027-01-02-sembunyikan-scrollbar-abu-abu)
+- [`7594348` (2027-01-01): Periksa situs sebelum diterbitkan](#7594348-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`f063b61` (2026-12-29): Perbarui grafik di tempat dan gambar ulang yang terpengaruh saja](#f063b61-2026-12-29-perbarui-grafik-di-tempat-dan-gambar-ulang-yang-terpengaruh-saja)
 - [`05c9f8d` (2026-12-18): Muat pembaca Excel sesuai kebutuhan dan gunakan cache kurs](#05c9f8d-2026-12-18-muat-pembaca-excel-sesuai-kebutuhan-dan-gunakan-cache-kurs)
 - [`f2020ee` (2026-12-16): Merapikan lokasi berkas](#f2020ee-2026-12-16-merapikan-lokasi-berkas)
@@ -40,7 +41,23 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`7dfb676` · 2026-11-06 — Menghapus draf awal README.md](#7dfb676-2026-11-06-menghapus-draf-awal-readmemd)
 - [`ec05432` · 2026-11-06 — Membuat README.md awal](#ec05432-2026-11-06-membuat-readmemd-awal)
 
-## 2027-01-01: Periksa situs sebelum diterbitkan
+## 2027-01-02: Sembunyikan scrollbar abu-abu
+
+Scrollbar abu-abu di tepi kanan halaman sudah tidak tampil. Halaman tetap bisa digulir dengan roda mouse, sentuhan, dan keyboard.
+
+### Ringkasan perubahan
+
+- **Halaman dan panel (`index.html`):** scrollbar halaman dan semua panel yang bergulir naik turun disembunyikan.
+- **Tabel lebar (`index.html`):** bagian yang bergulir ke samping tetap punya garis tipis tanpa panah, supaya pengguna mouse tahu masih ada isi lain.
+
+### Berkas berubah (4)
+
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `index.html` — menyembunyikan scrollbar
+- `M` `offline.html` — menyembunyikan scrollbar
+
+## `7594348` (2027-01-01): Periksa situs sebelum diterbitkan
 
 GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
 
